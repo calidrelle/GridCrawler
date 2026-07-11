@@ -1,0 +1,66 @@
+# CLAUDE.md
+
+Guide pour travailler sur **GridCrawler** avec Claude Code.
+
+## Le projet
+
+GridCrawler est un dungeon crawler 2D vue du dessus, en grille, développé en **Lua** avec le framework **[LÖVE2D](https://love2d.org/)**. Créé à l'origine pour la Game Jam #24 de GameCodeur, codé entièrement à la main sur un projet solo, sans système de build moderne ni dépendances externes (pas de package manager Lua).
+
+- Dépôt : https://github.com/calidrelle/GridCrawler
+- Page itch.io : https://wile.itch.io/gridcrawler
+- Version actuelle : voir [version.txt](version.txt)
+
+### Branches
+
+- **`master`** : version livrée à la fin de la game jam (v0.4.6). Figée, ne pas l'utiliser comme référence pour le développement.
+- **`dev`** *(branche de travail actuelle)* : évolution bien plus aboutie (v0.5.7) — boss de fin, nouveaux monstres, système d'achievements ("actes de bravoure"), checkpoints par difficulté, sauvegarde de progression, niveaux chargés depuis Tiled. **C'est la branche à utiliser comme base pour toute nouvelle évolution.**
+
+Pour la spécification complète du gameplay et de l'architecture technique, voir le dossier [specs/](specs/) (rédigé à partir de `dev`) :
+- [specs/spec-fonctionnelles.md](specs/spec-fonctionnelles.md) — ce que fait le jeu, mécaniques de gameplay
+- [specs/spec-techniques.md](specs/spec-techniques.md) — comment c'est construit, conventions de code, dette technique connue
+
+## Lancer le jeu
+
+Le jeu nécessite [LÖVE2D](https://love2d.org/) installé (référencé dans `.vscode/launch.json` sous `C:/Program Files/LOVE/love.exe`).
+
+- **Lancer** : `love.exe .` depuis la racine du projet (ou F5 dans VSCode avec l'extension `lua-local` — voir `.vscode/launch.json`).
+- **Debug pas à pas** : le jeu détecte `LOCAL_LUA_DEBUGGER_VSCODE` et `mobdebug` en argument `-debug` ([main.lua](main.lua) racine, hors module).
+- **Mode dev** : `DevMode()` (défini dans [main.lua](main.lua)) est `true` tant que `README.md` est présent à côté de l'exécutable — c'est-à-dire toujours vrai en lançant depuis les sources, faux dans un build packagé. Débloque des touches de debug en jeu (voir [specs/spec-techniques.md](specs/spec-techniques.md)) : `F1` affichage debug, `F2` reset de l'acte "Savonnette", `F4` téléportation au niveau boss, `KP*`/`KP/` pour changer de niveau à la volée.
+- **Build/packaging** : [build.cmd](build.cmd) génère un `.love` puis un `.exe` Windows autonome à partir de `love.exe`. Nécessite `love.exe` installé dans `c:\program files\love\` et le JDK (`jar`) dans le PATH.
+
+## Architecture en un coup d'œil
+
+- **[main.lua](main.lua)** : point d'entrée, boucle `love.load/update/draw/keypressed`, et `ScreenManager` (machine à états simple par nom de chaîne : `MENU`, `SPLASH`, `TUTO`, `GAME`, `NEWGAME`, `NEXTLEVEL`, `OPTIONS`, `KEYS`, `QUIT`, `VENDOR`, `OUTSIDE`).
+- **[engine/](engine/)** : systèmes transverses (génération de donjon procédurale + chargement de maps Tiled, pathfinding A*, gestion des objets/mobs, inventaire, GUI, effets, assets, config de balance).
+- **[engine/Bravoure/](engine/Bravoure/)** : système d'achievements ("actes de bravoure"), un fichier par acte, plus le module `bravoure.lua`.
+- **[gameobjects/](gameobjects/)** : chaque fichier est une factory produisant un objet de jeu (mob, décor, item, sort). Copier `_newObject.lua` ou `_newAura.lua` pour en créer un nouveau — et penser à l'enregistrer dans `engine/itemManager.lua`.
+- **[screens/](screens/)** : chaque écran suit le contrat `load/update/draw/keypressed` défini par `_newscreen.lua`.
+- **[maps/](maps/)** : `boss.tmx`/`boss.lua` et `shop.tmx`/`shop.lua` sont de véritables exports Tiled **chargés dynamiquement** au runtime (contrairement à `master` où les `.tmx` n'étaient que des outils de conception). `outside.tmx` reste, lui, non chargé (rendu via image statique).
+- **[wile.lua](wile.lua)** : utilitaires globaux (dont un petit moteur de sérialisation `table.save`/`table.load` utilisé pour toutes les sauvegardes).
+
+Voir [specs/spec-techniques.md](specs/spec-techniques.md) pour le détail des patterns et des conventions.
+
+## Sauvegardes (3 fichiers distincts, à ne pas confondre)
+
+- `options.sav` : préférences (volume, plein écran, échelle, mapping clavier). Toujours existé.
+- `keys.sav` : **checkpoints permanents par difficulté**, posés en atteignant les niveaux 4, 7 et Boss. Ne s'efface jamais automatiquement.
+- `game.sav` : sauvegarde temporaire de progression de la partie en cours (écrite à chaque visite du magasin), effacée dès qu'on redescend dans le donjon ou qu'on démarre une nouvelle partie.
+- `bravoure.sav.txt` : état des 20 actes de bravoure débloqués.
+
+Détail complet dans [specs/spec-fonctionnelles.md](specs/spec-fonctionnelles.md) §8-9.
+
+## Points d'attention connus
+
+Ces anomalies sont documentées en détail dans les specs (fonctionnelles et techniques) — à garder en tête avant de toucher au code concerné :
+
+- **`Player.def` (défense)** est visible/achetable en boutique mais n'est jamais soustrait aux dégâts reçus (`ItemManager.doAttack`) — stat sans effet actuel. *(Le bug historique sur la difficulté "Normale" présent sur `master`, lui, a été corrigé sur `dev`.)*
+- **`item.hit` est du code mort** : tous les gameobjects définissent ce champ (souvent vide) par convention, mais il n'est **jamais appelé nulle part** dans le moteur — le combat passe directement par `ItemManager.doAttack` (appelé depuis `sword.lua`, `spell.lua`, `pics.lua`, l'IA des mobs). Ne pas chercher à brancher un comportement dessus en pensant qu'il est actif.
+- `engine/Bravoure/kill100zombies.lua` compare son compteur au seuil de `kill100vampires` au lieu du sien (sans conséquence pratique, les deux valent 100).
+- `screens/gamescreen.lua` : `if GameOver then` teste la table elle-même (toujours vraie) au lieu de `GameOver.status` — bug cosmétique hérité de `master`, toujours présent.
+- Le README n'a pas été mis à jour pour refléter le système de clés/checkpoints : l'item TODO « porte et clef » y reste non coché, alors qu'un système différent (checkpoints par difficulté, pas de porte/clé en niveau) a été implémenté.
+
+## Conventions de collaboration
+
+- Le code existant est en anglais (identifiants) avec des commentaires en français — rester cohérent avec l'existant.
+- Pas de framework de test en place. Toute vérification de changement se fait en lançant le jeu manuellement (voir "Lancer le jeu" ci-dessus) — teste toujours le comportement en jeu avant de considérer une tâche terminée.
+- Le projet n'a pas de linter/formatter configuré. Respecter le style en place (indentation 4 espaces, conventions de nommage — voir specs techniques) plutôt que d'introduire un style différent localement.
