@@ -29,7 +29,7 @@ ItemManager.newPics = function(tileX, tileY)
             item.timer = item.timer - dt
             if item.timer <= 0 then
                 item.timer = 0
-                item.currentAnim.reset()
+                item.currentAnim:reset()
                 item.currentAnim = nil
             end
         end

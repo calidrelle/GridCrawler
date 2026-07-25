@@ -71,8 +71,7 @@ Bravoure.create = function(name)
         end
     end
 
-    acte.check = function() -- chaque acte de bravoure doit être vérifier
-    end
+    -- chaque acte de bravoure doit définir sa propre fonction check dans son fichier
 
     acte.increment = function(value)
         if value == nil then

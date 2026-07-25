@@ -105,14 +105,14 @@ end
 local function hCorridor(x1, x2, y)
     local sens = (x2 - x1) / math.abs(x2 - x1)
     for x = x1, x2, sens do
-        table.insert(corridors, {x, y})
+        table.insert(corridors, { x, y })
     end
 end
 
 local function vCorridor(y1, y2, x)
     local sens = (y2 - y1) / math.abs(y2 - y1)
     for y = y1, y2, sens do
-        table.insert(corridors, {x, y})
+        table.insert(corridors, { x, y })
     end
 end
 
@@ -174,7 +174,6 @@ local function createPics()
             end
         end
     end
-
 end
 
 local function createCorridors()
@@ -277,7 +276,7 @@ end
 local function createSlims(level)
     local pos
     repeat
-        pos = this.getEmptyLocation(0) -- monsters in rooms only
+        pos = this.getEmptyLocation(0)                                                          -- monsters in rooms only
     until pos.room ~= map.spawn.room and math.dist(pos.x, pos.y, map.spawn.x, map.spawn.y) > 15 -- pas dans monstre dans la pièce du spawn
     ItemManager.newSlim(pos.x * TILESIZE, pos.y * TILESIZE, level)
 end
@@ -285,16 +284,15 @@ end
 local function createGoblins(level)
     local pos
     repeat
-        pos = this.getEmptyLocation(0) -- monsters in rooms only
+        pos = this.getEmptyLocation(0)                                                          -- monsters in rooms only
     until pos.room ~= map.spawn.room and math.dist(pos.x, pos.y, map.spawn.x, map.spawn.y) > 15 -- pas dans monstre dans la pièce du spawn
     ItemManager.newGoblin(pos.x * TILESIZE, pos.y * TILESIZE, level)
-
 end
 
 local function createZombies(level)
     local pos
     repeat
-        pos = this.getEmptyLocation(0) -- monsters in rooms only
+        pos = this.getEmptyLocation(0)                                                          -- monsters in rooms only
     until pos.room ~= map.spawn.room and math.dist(pos.x, pos.y, map.spawn.x, map.spawn.y) > 15 -- pas dans monstre dans la pièce du spawn
     ItemManager.newZombie(pos.x * TILESIZE, pos.y * TILESIZE, level)
 end
@@ -302,7 +300,7 @@ end
 local function createVampires(level)
     local pos
     repeat
-        pos = this.getEmptyLocation(0) -- monsters in rooms only
+        pos = this.getEmptyLocation(0)                                                          -- monsters in rooms only
     until pos.room ~= map.spawn.room and math.dist(pos.x, pos.y, map.spawn.x, map.spawn.y) > 15 -- pas dans monstre dans la pièce du spawn
     ItemManager.newVampire(pos.x * TILESIZE, pos.y * TILESIZE, level)
 end
@@ -310,7 +308,7 @@ end
 local function createSquelettes(level)
     local pos
     repeat
-        pos = this.getEmptyLocation(0) -- monsters in rooms only
+        pos = this.getEmptyLocation(0)                                                          -- monsters in rooms only
     until pos.room ~= map.spawn.room and math.dist(pos.x, pos.y, map.spawn.x, map.spawn.y) > 15 -- pas dans monstre dans la pièce du spawn
     ItemManager.newSquelette(pos.x * TILESIZE, pos.y * TILESIZE, level)
 end
@@ -318,7 +316,7 @@ end
 this.createBoss = function()
     local pos
     repeat
-        pos = this.getEmptyLocation(0) -- monsters in rooms only
+        pos = this.getEmptyLocation(0)                           -- monsters in rooms only
     until math.dist(pos.x, pos.y, map.spawn.x, map.spawn.y) > 15 -- pas dans monstre dans la pièce du spawn
     map.boss = ItemManager.newBoss(pos.x * TILESIZE, pos.y * TILESIZE)
     deployPages()
@@ -438,7 +436,7 @@ this.getEmptyLocation = function(roomNumber)
             onSpawn = map.spawn.x == tx and map.spawn.y == ty
         end
     until (map[tx][ty].type == FLOOR and not onSpawn) or nbTry > 200
-    return {x = tx, y = ty, room = roomNumber}
+    return { x = tx, y = ty, room = roomNumber }
 end
 
 -- Map vide, chez le marchand par exemple
@@ -487,7 +485,7 @@ this.buildFromTiled = function(filename)
         elseif id == 34 then
             ItemManager.newTable(x * TILESIZE, y * TILESIZE)
         elseif id == 64 then
-            map.grid = {x = x, y = y, room = 1}
+            map.grid = { x = x, y = y, room = 1 }
             ItemManager.newExitGrid(map.grid.x * TILESIZE, map.grid.y * TILESIZE)
         elseif id == 86 then
             ItemManager.newDownstairs(x * TILESIZE, y * TILESIZE)

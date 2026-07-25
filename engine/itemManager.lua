@@ -87,7 +87,8 @@ ItemManager.create = function(quad, x, y, width, height, onTop)
     end
 
     item.initMobStats = function(mobData)
-        item.initStats(mobData.pv, mobData.atk, mobData.atkRange, mobData.detectRange, mobData.speed, mobData.atkSpeed, mobData.auraToDeal)
+        item.initStats(mobData.pv, mobData.atk, mobData.atkRange, mobData.detectRange, mobData.speed, mobData.atkSpeed,
+            mobData.auraToDeal)
     end
 
     item.getCenter = function()
@@ -201,7 +202,6 @@ ItemManager.create = function(quad, x, y, width, height, onTop)
         item.distToPlay = item.distanceToOther(Player)
         if item.state == MOBSTATES.NONE then
             item.state = MOBSTATES.CHANGEDIR
-
         elseif item.state == MOBSTATES.WALK then
             if item.checkCollision(dt) then
                 item.state = MOBSTATES.CHANGEDIR
@@ -216,7 +216,6 @@ ItemManager.create = function(quad, x, y, width, height, onTop)
             if math.random(100) <= DATA.PCENTCHANGEDIR then
                 item.state = MOBSTATES.CHANGEDIR
             end
-
         elseif item.state == MOBSTATES.SEEK then
             if item.target == nil then
                 item.path = nil
@@ -236,7 +235,6 @@ ItemManager.create = function(quad, x, y, width, height, onTop)
                 -- poursuite du Player
                 item.seek(Player)
             end
-
         elseif item.state == MOBSTATES.FIGHT then
             if Player.pv <= 0 then
                 item.state = MOBSTATES.CHANGEDIR
@@ -251,11 +249,9 @@ ItemManager.create = function(quad, x, y, width, height, onTop)
                     item.cooldown = item.cooldown - dt
                 end
             end
-
         elseif item.state == MOBSTATES.CHANGEDIR then
             item.chooseRandomDirection(dt)
             item.state = MOBSTATES.WALK
-
         elseif item.state == MOBSTATES.MANAGED then
             -- géré ailleurs
             return
@@ -278,7 +274,6 @@ ItemManager.create = function(quad, x, y, width, height, onTop)
     end
 
     return item
-
 end
 
 ItemManager.reset = function()
@@ -379,11 +374,11 @@ ItemManager.draw = function()
 
             -- si l'item à des PV, on les affiche
             if item.pv > 0 then
-                if item.name ~= "boss" then -- la barre de vie du boss s'affiche hors translate
+                if item.name ~= "boss" then                                                                 -- la barre de vie du boss s'affiche hors translate
                     love.graphics.setColor(1, 0, 0)
                     love.graphics.rectangle("fill", item.x, item.y - 1, TILESIZE * item.pv / item.pvMax, 3) -- La barre de vie à la taille d'une tile
                     love.graphics.setColor(0, 0, 0)
-                    love.graphics.rectangle("line", item.x, item.y - 1, TILESIZE, 3) -- La barre de vie à la taille d'une tile
+                    love.graphics.rectangle("line", item.x, item.y - 1, TILESIZE, 3)                        -- La barre de vie à la taille d'une tile
                     -- niveau du mob
                     love.graphics.setColor(0.85, 0.9, 1, 0.8)
                     for l = 1, item.level do

@@ -33,14 +33,14 @@ this.createNew = function()
     this.lastdy = 0
 
     this.hasItemSelected = false
-    Player.timers = {} -- temps par niveau
+    this.timers = {} -- temps par niveau
     for i = 1, LEVELMAX do
-        Player.timers[i] = 0
+        this.timers[i] = 0
     end
-    Player.timers.getTotal = function()
+    this.timers.getTotal = function()
         local total = 0
         for i = 1, LEVELMAX do
-            total = total + Player.timers[i]
+            total = total + this.timers[i]
         end
         return total
     end
@@ -79,8 +79,8 @@ this.getMapCell = function()
 end
 
 this.resetAnims = function()
-    this.animIdle.reset()
-    this.animRun.reset()
+    this.animIdle:reset()
+    this.animRun:reset()
 end
 
 this.lowlife = function()
@@ -363,10 +363,10 @@ this.drawFichePerso = function()
     love.graphics.setFont(Font20)
     love.graphics.setColor(0, 0, 0, 1)
     local stats = {}
-    table.insert(stats, {"VIE", Player.pvMax})
-    table.insert(stats, {"ATK", Player.atk})
-    table.insert(stats, {"DEF", Player.def})
-    table.insert(stats, {"VIT", wile.display2decimale(Player.speedInit / 120 * 100) .. "%"})
+    table.insert(stats, { "VIE", Player.pvMax })
+    table.insert(stats, { "ATK", Player.atk })
+    table.insert(stats, { "DEF", Player.def })
+    table.insert(stats, { "VIT", wile.display2decimale(Player.speedInit / 120 * 100) .. "%" })
 
     for i = 1, #stats do
         love.graphics.print(stats[i][1] .. " = " .. stats[i][2], xpos + TILESIZE, 22 + ypos + 22 * (i - 1))
