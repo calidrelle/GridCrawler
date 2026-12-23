@@ -1,20 +1,34 @@
 TODO
-( ) Brancher Player.def dans ItemManager.doAttack (engine/itemManager.lua) : la DEF est
-    achetable en boutique mais jamais déduite des dégâts reçus
-( ) item.hit est du code mort : défini sur presque tous les gameobjects mais jamais appelé
-    (le combat passe par ItemManager.doAttack). Le supprimer ou le documenter comme vestige
-( ) screens/gamescreen.lua:213 : « if GameOver then » teste la table (toujours vraie) au
-    lieu de GameOver.status
-( ) Étendre les niveaux faits à la main (Tiled) à certains étages 1-9 (le boss et la
-    boutique le sont déjà)
+( ) Brancher Player.def dans ItemManager.doAttack (engine/itemManager.lua) : la DEF est achetable en boutique mais jamais déduite des dégâts reçus
+( ) item.hit est du code mort : défini sur presque tous les gameobjects mais jamais appelé (le combat passe par ItemManager.doAttack). Le supprimer ou le documenter comme vestige
+( ) screens/gamescreen.lua:213 : « if GameOver then » teste la table (toujours vraie) au lieu de GameOver.status
+( ) Bug : après un Game Over, le niveau 1 est généré avec la difficulté de la partie précédente (restartGame crée la Map avant de remettre DIFFICULTY à 0, et load() ne la régénère pas) - screens/gamescreen.lua
+( ) Bug : DATA.boss.addPopTimer est modifié à chaque création du boss (+5 s en Normal, +10 s en Facile) : le délai des invocations s'allonge à chaque tentative - gameobjects/boss.lua
+( ) Bug : la liste stats de la boutique n'est jamais vidée, elle grossit à chaque visite - screens/shopscreen.lua
+( ) Bug : la touche de la fiche perso (SHOWCARAC) se remappe mais n'est pas sauvegardée dans options.sav - screens/optionsscreen.lua
+( ) Bug : drawFichePerso recharge images/bg_stats.png à chaque image (TAB maintenu, et en permanence dans la boutique) : charger l'image une fois dans Assets - gameobjects/player.lua
+( ) Bug : tile.getQuadFromId donne une mauvaise tuile pour les ids multiples de 28, et le message d'erreur des ids inconnus plante lui-même (quad.qx) - engine/tile.lua
+( ) Bug : Assets.init() recharge toutes les images et les sons à chaque niveau (deux fois après un Game Over) - screens/gamescreen.lua
+( ) Bug mineur : createRooms place les salles en Y avec map.width au lieu de map.height (sans effet tant que la carte est carrée) - engine/dungeonBuilder.lua
+( ) Perf : pathfinding A* recalculé à chaque image par chaque monstre en chasse, avec remise à zéro des 3600 cases et table.contains (coût quadratique). Recalculer toutes les ~0,3 s ou quand le joueur change de case, marquer les cases vues par un indicateur, ne remettre à zéro que les cases visitées - engine/pathfinder.lua
+( ) Registre unique des monstres (nom -> fabrique, stats, niveaux, son) : aujourd'hui ajouter un monstre touche au moins 6 endroits, et les 5 createSlims/Goblins/... de dungeonBuilder sont identiques
+( ) Tiled : remplacer les ids écrits en dur (engine/tile.lua, buildFromTiled) par des propriétés posées sur les tuiles dans Tiled (type=wall, item=barrel...) - préalable à l'extension des niveaux faits main
+( ) Étendre les niveaux faits à la main (Tiled) à certains étages 1-9 (le boss et la boutique le sont déjà)
 ( ) Bonus : light shader
+( ) Actes de bravoure : les déclencher par un petit système d'événements (Events.emit("playerHit")...) plutôt que depuis doAttack, les auras, gold.walkOver...
+( ) Génération : borner les boucles repeat/until sans limite (deployPages, createChests, placement des monstres) et empêcher getEmptyLocation de renvoyer un mur après 200 essais
+( ) collideAt copié 3 fois dans dungeonBuilder, état du générateur dans des variables du module, tuiles dépendant de la globale Player.level : à factoriser
+( ) Perf : getItemsAt parcourt tous les objets (appelé par chaque monstre, chaque épée, 4 à 8 fois par image pour le joueur) : grille de recherche par tuile, surtout pour le boss
+( ) Perf : ne plus appeler GUI.addInfoBull à chaque image depuis le draw de la boutique
+( ) Perf : bravoure.sav.txt réécrit à chaque monstre tué et à chaque pièce ramassée : sauvegarder à la fin du niveau ou à l'obtention d'un acte
+( ) Perf : minimap dessinée case par case (3600 rectangles par image) : la dessiner dans un Canvas mis à jour à la découverte des cases
+( ) Perf : chaque objet crée ~20 fonctions à sa création, lourd pour les centaines de sorts du boss (saccades possibles du ramasse-miettes)
+( ) Sauvegardes : game.sav dépend de la position des lignes (casse si LEVELMAX change, timers relus comme du texte) ; keys.sav et bravoure.sav.txt font planter le jeu au lancement s'ils sont corrompus (assert sur love.filesystem.load)
+( ) Butin caché rangé en (-1, -1) dans la liste des objets : le stocker à part dans le lootTable du porteur, hors de la liste parcourue
 --------------------------------------------------------------------------------
 DONE
-(/) 23/12/2026 01:52 screens/bravourescreen.lua:1 : retirer le commentaire TODO obsolète
-    (l'écran est déjà dans les require de main.lua)
+(/) 23/12/2026 01:52 screens/bravourescreen.lua:1 : retirer le commentaire TODO obsolète (l'écran est déjà dans les require de main.lua)
 (/) 23/12/2026 01:51 Déplacer la TODOLIST du README dans todo.txt
 (/) 23/12/2026 01:48 CLAUDE.md et specs : retirer le bug kill100zombies, déjà corrigé
-(/) 26/07/2026 01:33 engine/Bravoure/kill100zombies.lua comparait son compteur au seuil
-    de kill100vampires au lieu du sien
-(/) 19/05/2020 01:42 Manque de challenge, porte et clef ? Remplacé par des checkpoints
-    par difficulté (niveaux 4, 7, Boss) repris depuis la boutique, sans porte ni clé en niveau
+(/) 26/07/2026 01:33 engine/Bravoure/kill100zombies.lua comparait son compteur au seuil de kill100vampires au lieu du sien
+(/) 19/05/2020 01:42 Manque de challenge, porte et clef ? Remplacé par des checkpoints par difficulté (niveaux 4, 7, Boss) repris depuis la boutique, sans porte ni clé en niveau
