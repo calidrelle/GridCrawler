@@ -3,7 +3,8 @@ TODO
 ( ) Registre unique des monstres (nom -> fabrique, stats, niveaux, son) : aujourd'hui ajouter un monstre touche au moins 6 endroits, et les 5 createSlims/Goblins/... de dungeonBuilder sont identiques
 ( ) Tiled : remplacer les ids écrits en dur (engine/tile.lua, buildFromTiled) par des propriétés posées sur les tuiles dans Tiled (type=wall, item=barrel...) - préalable à l'extension des niveaux faits main
 ( ) Étendre les niveaux faits à la main (Tiled) à certains étages 1-9 (le boss et la boutique le sont déjà)
-( ) Bonus : light shader
+( ) Éclairage : torches dans l'arène du boss (carte Tiled, aucune torche aujourd'hui) et éclairage de la boutique, qui a déjà des torches
+( ) Éclairage : les halos traversent les murs (une torche peut éclairer le sol d'une salle voisine proche) ; ombres portées si ça se voit en jeu
 ( ) Actes de bravoure : les déclencher par un petit système d'événements (Events.emit("playerHit")...) plutôt que depuis doAttack, les auras, gold.walkOver...
 ( ) Génération : borner les boucles repeat/until sans limite (deployPages, createChests, placement des monstres) et empêcher getEmptyLocation de renvoyer un mur après 200 essais
 ( ) collideAt copié 3 fois dans dungeonBuilder, état du générateur dans des variables du module, tuiles dépendant de la globale Player.level : à factoriser
@@ -18,6 +19,7 @@ TODO
 ( ) build.cmd copie aussi tests/ dans le .love (xcopy *.lua /s) : l'exclure du paquet
 --------------------------------------------------------------------------------
 DONE
+(/) 23/12/2026 22:40 Bonus : light shader -> éclairage d'ambiance par calque de lumière (engine/lighting.lua) : halos du joueur, des torches, sorts, boss et or, masse de mur au-delà des salles non éclairée, option Lumière oui/non, torches murales générées dans les salles ; harnais de capture scripts/shot.py + tests/shots.lua
 (/) 23/12/2026 22:21 Suppression du code mort item.hit : défini sur 22 gameobjects et le modèle _newObject.lua mais jamais appelé (le combat passe par ItemManager.doAttack)
 (/) 23/12/2026 22:13 Brancher Player.def dans ItemManager.doAttack (engine/itemManager.lua) : chaque point acheté au-delà de la DEF de départ (2) divise les coups reçus par 1 + 0,1 par point, le saignement l'ignore (DATA.DEF_BASE / DEF_COEF)
 (/) 23/12/2026 02:27 screens/gamescreen.lua:213 : « if GameOver then » teste la table (toujours vraie) au lieu de GameOver.status

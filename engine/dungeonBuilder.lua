@@ -224,6 +224,42 @@ local function removeWalls()
     end
 end
 
+-- Torches murales : 1 ou 2 par salle, sur un mur qui borde son sol (coins exclus),
+-- à au moins 3 cases les unes des autres. Essais bornés : une salle peut en avoir moins.
+local function createTorches()
+    local torches = {}
+    local function farFromTorches(x, y)
+        for _, t in ipairs(torches) do
+            if math.max(math.abs(t.x - x), math.abs(t.y - y)) < 3 then
+                return false
+            end
+        end
+        return true
+    end
+    for _, room in ipairs(rooms) do
+        for _ = 1, love.math.random(1, 2) do
+            for _ = 1, 20 do
+                local x, y
+                local side = love.math.random(4)
+                if side == 1 then
+                    x, y = love.math.random(room.x, room.x + room.width), room.y - 1
+                elseif side == 2 then
+                    x, y = love.math.random(room.x, room.x + room.width), room.y + room.height + 1
+                elseif side == 3 then
+                    x, y = room.x - 1, love.math.random(room.y, room.y + room.height)
+                else
+                    x, y = room.x + room.width + 1, love.math.random(room.y, room.y + room.height)
+                end
+                if map[x][y].type == WALL and farFromTorches(x, y) then
+                    table.insert(torches, { x = x, y = y })
+                    ItemManager.newTorch(x * TILESIZE, y * TILESIZE)
+                    break
+                end
+            end
+        end
+    end
+end
+
 local function deployPages()
     for i = 1, MAX_PAGES do
         local item
@@ -339,6 +375,7 @@ this.build = function(width, height, seed)
     createRooms()
     createCorridors()
     removeWalls()
+    createTorches()
 
     -- Création du spawn du player
     map.spawn = this.getEmptyLocation(0) -- forcément dans une pièce

@@ -24,6 +24,22 @@ DATA.RATIO_HARD = 1
 DATA.DEF_BASE = 2
 DATA.DEF_COEF = 0.1
 
+-- ECLAIRAGE d'ambiance (engine/lighting.lua, option OPTIONS.lighting)
+-- ambient : lumière entre les sources (1, 1, 1 = aucun assombrissement), un peu bleutée
+-- sources : radius en pixels du monde (une case = 16), color, intensity, flicker (vacillement,
+-- 0 à 1), glow (lueur ajoutée par-dessus la scène, fraction de l'intensité) et glowRadius
+-- (rayon de cette lueur, défaut radius : à garder petit, une grande lueur voile la scène de gris)
+DATA.LIGHT = {
+    ambient = {0.68, 0.70, 0.85},
+    player = {radius = 110, color = {1, 0.9, 0.75}, intensity = 0.5},
+    torch = {radius = 90, color = {1, 0.62, 0.28}, intensity = 0.85, flicker = 0.15, glow = 0.35, glowRadius = 22},
+    gold = {radius = 14, color = {1, 0.85, 0.3}, intensity = 0.5, glow = 0.3},
+    boss = {radius = 60, color = {1, 0.35, 0.25}, intensity = 0.6, glow = 0.2, glowRadius = 24},
+    spellMorsure = {radius = 26, color = {0.75, 0.35, 1}, intensity = 0.8, glow = 0.25},
+    spellPoison = {radius = 26, color = {0.5, 1, 0.3}, intensity = 0.8, glow = 0.25},
+    spellSaignement = {radius = 26, color = {1, 0.25, 0.25}, intensity = 0.8, glow = 0.25}
+}
+
 --[[            1 2 3 4 5 6 7 8 9
     slim1       x x x . . . . . .
     slim2       . . . x x x . . .

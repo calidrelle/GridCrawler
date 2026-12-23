@@ -9,6 +9,7 @@ local S = {}
 S.TEST = os.getenv("GRIDCRAWLER_TEST") == "1"
 S.UPDATE_SNAPSHOTS = false -- --update-snapshots : réécrit les références de tests/snapshots/
 S.FILTER = nil -- --filter=texte : ne lance que les tests dont le nom contient ce texte
+S.SHOT = nil -- --shot=scène : capture d'écran d'une scène au lieu des tests (tests/shots.lua)
 
 for _, a in ipairs(arg or {}) do
     if a == "--test" then
@@ -17,6 +18,9 @@ for _, a in ipairs(arg or {}) do
         S.UPDATE_SNAPSHOTS = true
     elseif a:sub(1, 9) == "--filter=" then
         S.FILTER = a:sub(10)
+    elseif a:sub(1, 7) == "--shot=" then
+        S.SHOT = a:sub(8)
+        S.TEST = true
     end
 end
 

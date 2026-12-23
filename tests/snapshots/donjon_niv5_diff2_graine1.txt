@@ -1,5 +1,5 @@
 taille 60x60
-spawn 44,15  sortie 29,47  or total 171
+spawn 22,55  sortie 45,51  or total 167
 tuiles (# mur, . sol, , couloir, ? autre) :
 ############################################################
 ############################################################
@@ -62,32 +62,35 @@ tuiles (# mur, . sol, , couloir, ? autre) :
 ############################################################
 ############################################################
 objets :
-barrel          128    592
-barrel          160    624
-barrel          208    640
-barrel          256    464  butin : page1
-barrel          256    624  butin : page4
-barrel          352    848  butin : or 4
-barrel          352    864  butin : page6, or 3
-barrel          448    528  butin : page3
-barrel          448    736
-barrel          464    736  butin : or 5, or 4
-barrel          480    576
-barrel          512    320  butin : page7
-barrel          544    496
-barrel          544    592  butin : page5, page8
-barrel          656    144
-barrel          688    816  butin : or 5
-barrel          752    848
-barrel          816    368  butin : or 5
-barrel          848    912
-barrel          864    336  butin : or 3
-barrel          864    400  butin : or 3
-barrel          864    560
-barrel          880    336  butin : or 2
-chest           160    528
-chest           912    432  butin : or 12
-exit            464    752
+barrel          144    656  butin : page3, page8, or 5
+barrel          192    640  butin : or 4
+barrel          192    640  butin : or 5
+barrel          208    688
+barrel          224    480
+barrel          416    736
+barrel          416    864
+barrel          448    752  butin : or 3
+barrel          464    512  butin : or 4
+barrel          496    256  butin : or 5
+barrel          640    144  butin : page5
+barrel          656    128  butin : or 2, or 1
+barrel          688    240
+barrel          688    752  butin : page4, page6, or 1
+barrel          704    160
+barrel          736    288
+barrel          752    864
+barrel          784    928
+barrel          848    400
+barrel          880    304
+barrel          880    368  butin : or 3
+barrel          880    432  butin : or 4
+barrel          880    592  butin : or 1, or 3
+barrel          896    848  butin : or 5
+barrel          912    544  butin : or 5
+chest           944    624  butin : page1, or 7
+exit            720    816
+goblin          832    368  niv 2  pv 33  butin : or 10
+goblin          912    432  niv 2  pv 33  butin : or 13
 pics            368    448
 pics            400    320
 pics            400    560
@@ -96,23 +99,40 @@ pics            560    448
 pics            640    448
 pics            672    688
 pics            864    768
-slim            128    624  niv 2  pv 24
-slim            352    880  niv 2  pv 24
-squelette       224    464  niv 1  pv 32
-squelette       256    592  niv 1  pv 32
-squelette       256    672  niv 1  pv 32  butin : or 16
-squelette       720    784  niv 1  pv 32  butin : or 15
+slim            256    512  niv 2  pv 24  butin : or 13
+slim            512    544  niv 2  pv 24
+slim            672    192  niv 2  pv 24
+squelette       224    464  niv 1  pv 32  butin : page2
+squelette       720    784  niv 1  pv 32  butin : or 25
+squelette       896    288  niv 1  pv 32
 squelette       896    544  niv 1  pv 32
-squelette       912    560  niv 1  pv 32
-vampire         240    688  niv 1  pv 28
-vampire         448    640  niv 1  pv 28
-vampire         480    752  niv 1  pv 28  butin : or 21
-vampire         528    608  niv 1  pv 28
-vampire         704    768  niv 1  pv 28
-vampire         880    592  niv 1  pv 28  butin : or 30
-vampire         944    560  niv 1  pv 28
-vampire         944    624  niv 1  pv 28
+torch           112    608
+torch           144    544
+torch           288    464
+torch           288    624
+torch           336    896
+torch           416    528
+torch           416    576
+torch           576    224
+torch           624    736
+torch           688    704
+torch           704    368
+torch           752    128
+torch           752    176
+torch           768    224
+torch           832    944
+torch           848    640
+torch           896    272
+torch           912    880
+torch           944    352
+vampire         672    736  niv 1  pv 28
+vampire         704    768  niv 1  pv 28  butin : page7
+vampire         768    896  niv 1  pv 28  butin : or 20
+vampire         784    896  niv 1  pv 28  butin : or 28
+vampire         880    592  niv 1  pv 28
 zombie          224    608  niv 1  pv 40
 zombie          448    512  niv 1  pv 40
-zombie          464    224  niv 1  pv 40  butin : page2
-zombie          528    576  niv 1  pv 40  butin : or 14, or 11, or 18
+zombie          560    320  niv 1  pv 40
+zombie          640    752  niv 1  pv 40
+zombie          688    304  niv 1  pv 40
+zombie          912    640  niv 1  pv 40

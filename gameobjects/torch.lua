@@ -4,6 +4,7 @@ ItemManager.newTorch = function(tileX, tileY)
     local item = ItemManager.create(Assets.torch, tileX, tileY)
     item.name = "torch"
     item.solid = false
+    item.light = DATA.LIGHT.torch
     item.animIdle = require("engine.animation").createNew(Assets.torch, 6, 0.1, true)
     item.currentAnim = item.animIdle
 

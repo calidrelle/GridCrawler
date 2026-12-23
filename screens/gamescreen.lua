@@ -82,6 +82,7 @@ this.update = function(dt)
     AurasManager.update(dt)
     Player.update(dt)
     Effects.update(dt)
+    Lighting.update(dt)
     if GameOver.status then
         if GameOver.timer < 1 then
             GameOver.timer = GameOver.timer + dt
@@ -200,6 +201,8 @@ this.draw = function()
     -- le Player
     Player.draw()
     this.drawMap(true)
+    -- éclairage d'ambiance, sous les textes flottants pour qu'ils restent lisibles
+    Lighting.draw()
 
     Effects.draw()
 

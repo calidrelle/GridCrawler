@@ -27,10 +27,13 @@ ItemManager.newSpell = function(tileX, tileY, angle)
 
     if spell == Assets.morsure then
         item.aurasToDeal = {{"Morsure", 4}}
+        item.light = DATA.LIGHT.spellMorsure
     elseif spell == Assets.poison then
         item.aurasToDeal = {{"Poison", 4}}
+        item.light = DATA.LIGHT.spellPoison
     elseif spell == Assets.saignement then
         item.aurasToDeal = {{"Saignement", 4}}
+        item.light = DATA.LIGHT.spellSaignement
     end
 
     if angle ~= nil then

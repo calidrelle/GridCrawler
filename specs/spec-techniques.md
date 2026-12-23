@@ -58,7 +58,7 @@ Trois mécanismes distincts, tous construits sur le moteur de sérialisation de 
 
 | Fichier | Portée | Écrit par | Effacé par |
 |---|---|---|---|
-| `options.sav` | Préférences utilisateur (volume, plein écran, échelle, touches) | `screens/optionsscreen.lua` (`OPTIONS.save/load`) ; sur `dev`, 10e ligne ajoutée pour la touche de la fiche perso (absente des anciens fichiers : touche par défaut) | jamais automatiquement |
+| `options.sav` | Préférences utilisateur (volume, plein écran, échelle, touches) | `screens/optionsscreen.lua` (`OPTIONS.save/load`) ; sur `dev`, 10e ligne ajoutée pour la touche de la fiche perso, 11e pour l'éclairage (absentes des anciens fichiers : valeur par défaut) | jamais automatiquement |
 | `keys.sav` | Checkpoints permanents par difficulté (niveau 4/7/Boss), avec snapshot de stats | `gameobjects/player.lua` (`Player.addKey`), déclenché depuis `screens/gamescreen.lua` à l'arrivée sur le niveau concerné | jamais automatiquement |
 | `game.sav` | Progression temporaire (niveau, or, stats, timers par niveau) | `engine/data.lua` (`DATA.SaveGame`), appelé à chaque achat ou sortie de boutique | `DATA.DeleteSave()`, appelé sur `NEWGAME` et `NEXTLEVEL` |
 | `bravoure.sav.txt` | État des actes de bravoure débloqués | `engine/Bravoure/bravoure.lua` (`Bravoure.save`), à chaque changement de statut d'un acte | jamais automatiquement |
@@ -89,7 +89,7 @@ Module indépendant, un fichier par acte de bravoure, tous chargés explicitemen
 |---|---|
 | `assets.lua` | Chargement centralisé des images/sons. `TILESIZE = 16`. `Assets.draw` reste le point de passage unique pour dessiner un sprite. |
 | `animation.lua` | Animation par bande de frames — inchangé. |
-| `dungeonBuilder.lua` | Génération procédurale des niveaux 1-9 (salles + corridors), **plus** `buildFromTiled` (§2.6) pour le boss et la boutique, **plus** `createBoss()` (placement du boss et des pages dans sa salle), **plus** `deployPieces()` (répartition de l'or total du niveau sur les objets lootables, dans une fourchette globale). Génération des pics revue (contrainte de motif de murs environnants + distance minimale entre pics). |
+| `dungeonBuilder.lua` | Génération procédurale des niveaux 1-9 (salles + corridors), **plus** `buildFromTiled` (§2.6) pour le boss et la boutique, **plus** `createBoss()` (placement du boss et des pages dans sa salle), **plus** `deployPieces()` (répartition de l'or total du niveau sur les objets lootables, dans une fourchette globale). Génération des pics revue (contrainte de motif de murs environnants + distance minimale entre pics). `createTorches()` pose 1 ou 2 torches murales par salle (essais bornés), juste après le creusement : les tirages suivants en dépendent. |
 | `pathfinder.lua` | A* — inchangé (heuristique de Manhattan, diagonales supportées). |
 | `tile.lua` | Fabrique de tuiles, **plus** `addLayerToMap` (§2.6) et une palette de sol qui varie selon des paliers de niveaux (1-3 / 4-6 / 7-9+Boss). |
 | `itemManager.lua` | Cœur du gameplay — factory générique, boucle globale, IA FSM des mobs, `ItemManager.doAttack` centralisant le combat (ratio de difficulté puis réduction par la DEF du joueur pour les coups reçus ; un attaquant marqué `ignoreDef`, comme l'aura Saignement, n'est pas réduit). Évolutions : coefficient de niveau (§2.4), état `MANAGED`, `getItem(name)`/`getPics()` utilitaires, gestion d'un alpha custom par item (fondu de mort du boss), affichage des points de niveau au-dessus des mobs. |
@@ -97,7 +97,8 @@ Module indépendant, un fichier par acte de bravoure, tous chargés explicitemen
 | `inventory.lua` | Inventaire 4×4 avec stack — inchangé. |
 | `gui.lua` | HUD générique. `drawProgressBar` rendu public/réutilisable (barre de vie du boss), ajout de tooltips (`hints`) sur les boutons. |
 | `effects.lua` | Texte de dégâts flottant, camera shake, effet de loot — inchangé. |
-| `data.lua` | Balance statique (`LEVELMAX = 10`, stats des 5 types de monstres + boss, ratios de difficulté, quotas d'or par niveau), **plus** `DATA.SaveGame/LoadGame/DeleteSave/SaveExists` pour la sauvegarde de progression temporaire (§2.7). Toujours pas de sérialisation de la balance elle-même, uniquement de l'état de partie. |
+| `lighting.lua` | Éclairage d'ambiance de l'écran de jeu (option `OPTIONS.lighting`). Calque de lumière : un Canvas rempli de la couleur ambiante, un dégradé radial ajouté par source (fusion additive), les cases extérieures (mur sans sol parmi ses 8 voisines, `Lighting.isOutside`) remises à l'ambiante, puis posé sur la scène en fusion multiplicative ; seconde passe additive pour la lueur des petites sources, masquée au stencil sur les cases extérieures. Une source = un objet avec un champ `item.light` (table de `DATA.LIGHT` : `radius`, `color`, `intensity`, `flicker`, `glow`, `glowRadius`), plus le joueur. Appelé par `gamescreen.lua` dans le repère du monde (il suit donc le tremblement de caméra), avant les textes flottants et le HUD. |
+| `data.lua` | Balance statique (`LEVELMAX = 10`, stats des 5 types de monstres + boss, ratios de difficulté, DEF, réglages de l'éclairage `DATA.LIGHT`, quotas d'or par niveau), **plus** `DATA.SaveGame/LoadGame/DeleteSave/SaveExists` pour la sauvegarde de progression temporaire (§2.7). Toujours pas de sérialisation de la balance elle-même, uniquement de l'état de partie. |
 | `Bravoure/bravoure.lua` | Système d'achievements (§2.9). |
 
 ### 2.11 Pipeline d'assets

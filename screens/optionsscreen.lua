@@ -3,6 +3,7 @@ local this = {}
 OPTIONS = {}
 OPTIONS.volume = 50
 OPTIONS.fullscreen = false
+OPTIONS.lighting = true -- éclairage d'ambiance en jeu (engine/lighting.lua)
 SCALE = 3
 OPTIONS.DIFFICULTY = 0
 
@@ -38,6 +39,7 @@ OPTIONS.save = function()
     add(OPTIONS.JUMP)
     add(OPTIONS.FIRE)
     add(OPTIONS.SHOWCARAC)
+    add(boolToStr(OPTIONS.lighting))
 
     love.filesystem.write("options.sav", strOptions)
     GUI.addInfoBull("Options sauvegardées", 3, HEIGHT - 200, true)
@@ -65,6 +67,11 @@ OPTIONS.load = function()
     if opt[10] ~= nil and opt[10] ~= "" then -- absente des options.sav des anciennes versions
         OPTIONS.SHOWCARAC = opt[10]
     end
+    if opt[11] ~= nil and opt[11] ~= "" then -- absente des options.sav des anciennes versions
+        OPTIONS.lighting = (opt[11] == "1")
+    else
+        OPTIONS.lighting = true
+    end
     OPTIONS.applyValues()
 end
 
@@ -73,6 +80,7 @@ local btnBack
 local btnVolInc
 local btnVolDec
 local btnFullscreen
+local btnLighting
 local btnScale3
 local btnScale4
 local btnKeyOptions
@@ -88,6 +96,8 @@ this.load = function()
     btnVolInc = GUI.addButton("Musique +", xpos + 80 * SCALE, ypos)
 
     btnFullscreen = GUI.addButton("Plein écran", xpos, ypos + 80)
+    btnLighting = GUI.addButton(OPTIONS.lighting and "Lumière oui" or "Lumière non", xpos + 80 * SCALE, ypos + 80)
+    btnLighting.hints = "Éclairage d'ambiance en jeu (torches, halos)"
 
     btnScale3 = GUI.addButton("Echelle 3", xpos, ypos + 160)
     btnScale4 = GUI.addButton("Echelle 4", xpos + 80 * SCALE, ypos + 160)
@@ -121,6 +131,11 @@ this.update = function(dt)
     if btnFullscreen.clicked then
         OPTIONS.fullscreen = not OPTIONS.fullscreen
         OPTIONS.applyValues()
+        this.load()
+    end
+
+    if btnLighting.clicked then
+        OPTIONS.lighting = not OPTIONS.lighting
         this.load()
     end
 

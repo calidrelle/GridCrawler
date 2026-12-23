@@ -112,6 +112,22 @@ T.test("options.sav d'une ancienne version (sans la touche de la fiche perso) : 
     T.eq(OPTIONS.FIRE, "rctrl")
 end)
 
+T.test("options.sav : l'option d'éclairage est sauvegardée", function()
+    T.eq(OPTIONS.lighting, true, "active par défaut")
+    OPTIONS.lighting = false
+    OPTIONS.save()
+    OPTIONS.lighting = true
+    OPTIONS.load()
+    T.eq(OPTIONS.lighting, false)
+end)
+
+T.test("options.sav d'une ancienne version (sans l'option d'éclairage) : éclairage actif", function()
+    love.filesystem.write("options.sav", "50\n0\n3\nz\ns\nq\nd\nspace\nrctrl\ntab\n")
+    OPTIONS.lighting = false
+    OPTIONS.load()
+    T.eq(OPTIONS.lighting, true)
+end)
+
 T.test("options.sav : volume, plein écran, échelle et touches relus", function()
     OPTIONS.volume = 30
     OPTIONS.fullscreen = false

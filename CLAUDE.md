@@ -40,6 +40,13 @@ Les tests tournent **dans LÖVE lui-même** (pas d'installation de Lua ni de bib
 - **Bugs connus** : les tests figent le comportement actuel sans figer les bugs listés dans todo.txt. Pour corriger un bug : écrire d'abord un test qui le montre (il échoue), puis corriger (il passe).
 - Les tests ne remplacent pas une partie jouée pour le rendu, le ressenti et l'équilibrage.
 
+### Captures d'écran (harnais persistant)
+
+Pour vérifier un rendu (éclairage, HUD...) sans jouer : `python scripts/shot.py scène [scène...] [--out=dossier]` lance le jeu en session de test avec `--shot=scène` ; [tests/shots.lua](tests/shots.lua) prépare une scène reproductible, joue 30 images à pas fixe par la vraie boucle du jeu, capture l'écran (`love.graphics.captureScreenshot`) et quitte. L'image est copiée dans `--out` (défaut `%TEMP%/gridcrawler-shots`) et son chemin affiché ; la lire avec l'outil Read.
+
+- Scènes : `level:niveau:graine` (défaut 2:5), `torch:niveau:graine` (joueur sous la torche la plus proche du spawn), `boss:graine`, `shop:niveau`, `options`. Options à la suite : `nolight` (éclairage coupé), `wait=N` (images avant la capture). Ex. `python scripts/shot.py torch:7:3 torch:7:3:nolight`.
+- **Faire grandir ce harnais** : une vérification visuelle qui a besoin d'une autre scène l'ajoute dans `tests/shots.lua` (table `scenes`) et la laisse en place, plutôt que d'écrire un harnais temporaire dans `main.lua`.
+
 ## Architecture en un coup d'œil
 
 - **[main.lua](main.lua)** : point d'entrée, boucle `love.load/update/draw/keypressed`, et `ScreenManager` (machine à états simple par nom de chaîne : `MENU`, `SPLASH`, `TUTO`, `GAME`, `NEWGAME`, `NEXTLEVEL`, `OPTIONS`, `KEYS`, `QUIT`, `VENDOR`, `OUTSIDE`).
@@ -54,7 +61,7 @@ Voir [specs/spec-techniques.md](specs/spec-techniques.md) pour le détail des pa
 
 ## Sauvegardes (3 fichiers distincts, à ne pas confondre)
 
-- `options.sav` : préférences (volume, plein écran, échelle, mapping clavier). Toujours existé.
+- `options.sav` : préférences (volume, plein écran, échelle, mapping clavier, éclairage). Toujours existé.
 - `keys.sav` : **checkpoints permanents par difficulté**, posés en atteignant les niveaux 4, 7 et Boss. Ne s'efface jamais automatiquement.
 - `game.sav` : sauvegarde temporaire de progression de la partie en cours (écrite à chaque visite du magasin), effacée dès qu'on redescend dans le donjon ou qu'on démarre une nouvelle partie.
 - `bravoure.sav.txt` : état des 20 actes de bravoure débloqués.

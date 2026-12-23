@@ -3,6 +3,7 @@ ItemManager.newGold = function(tileX, tileY, amount)
     item.name = "gold"
     item.amount = amount
     item.solid = false
+    item.light = DATA.LIGHT.gold
 
     item.walkOver = function(other)
         if other == Player then

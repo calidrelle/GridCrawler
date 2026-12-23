@@ -86,6 +86,7 @@ function love.load()
     require("engine.inventory")
     require("engine.gui").init()
     require("engine.effects").init()
+    require("engine.lighting")
     require("engine.Bravoure.bravoure").init()
 
     Player = require("gameobjects.player")
@@ -107,8 +108,13 @@ function love.load()
     if TestSession.TEST then
         -- Session de test : les tests tournent ici, puis on quitte (code 0 si tout passe)
         TestSession.prepareWindow()
-        local ok = require("tests.runner").run()
-        love.event.quit(ok and 0 or 1)
+        if TestSession.SHOT then
+            -- ou capture d'écran d'une scène, par la vraie boucle du jeu (tests/shots.lua)
+            require("tests.shots").start(TestSession.SHOT)
+        else
+            local ok = require("tests.runner").run()
+            love.event.quit(ok and 0 or 1)
+        end
     end
 end
 

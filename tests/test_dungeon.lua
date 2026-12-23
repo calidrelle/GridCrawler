@@ -122,6 +122,27 @@ T.test("décor : 15 à 25 tonneaux, 1 à 3 coffres, pics dans les couloirs", fun
     end
 end)
 
+T.test("torches : sur un mur qui borde le sol d'une salle, espacées d'au moins 3 cases", function()
+    forEachLevel(function(map, level, seed)
+        local ctx = " (niveau " .. level .. ", graine " .. seed .. ")"
+        local torches = items("torch")
+        T.ok(#torches >= 3, "au moins 3 torches" .. ctx)
+        for i, t in ipairs(torches) do
+            local x, y = cell(t)
+            T.eq(map[x][y].type, WALL, "torche sur un mur" .. ctx)
+            local function floor(cx, cy) -- une torche peut être sur le mur du bord de la carte
+                return map[cx] ~= nil and map[cx][cy] ~= nil and map[cx][cy].type == FLOOR
+            end
+            local nearFloor = floor(x - 1, y) or floor(x + 1, y) or floor(x, y - 1) or floor(x, y + 1)
+            T.ok(nearFloor, "torche au bord d'une salle" .. ctx)
+            for j = i + 1, #torches do
+                local x2, y2 = cell(torches[j])
+                T.ok(math.max(math.abs(x - x2), math.abs(y - y2)) >= 3, "torches espacées" .. ctx)
+            end
+        end
+    end)
+end)
+
 T.test("tout est accessible : chemin du spawn à la sortie et à chaque monstre", function()
     forEachLevel(function(map, level, seed)
         local ctx = " (niveau " .. level .. ", graine " .. seed .. ")"

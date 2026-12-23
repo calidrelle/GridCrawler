@@ -1,5 +1,5 @@
 taille 60x60
-spawn 23,51  sortie 17,38  or total 207
+spawn 43,46  sortie 44,19  or total 168
 tuiles (# mur, . sol, , couloir, ? autre) :
 ############################################################
 ############################################################
@@ -62,39 +62,58 @@ tuiles (# mur, . sol, , couloir, ? autre) :
 ############################################################
 ############################################################
 objets :
-barrel          192    384
-barrel          192    384
-barrel          192    464
-barrel          240    448  butin : or 3
-barrel          256    576  butin : or 1, or 4, or 3, or 4
-barrel          432    784  butin : or 2
-barrel          464    768  butin : page3, or 1, or 2, or 2, or 2
-barrel          464    880
-barrel          528    512  butin : or 4, or 3
-barrel          560    256  butin : or 5, or 1, or 2
-barrel          640    832  butin : page7
-barrel          688    128  butin : page5, or 2
-barrel          688    736
-barrel          704    192  butin : or 1, or 5
-barrel          752    912  butin : page8, or 5
-barrel          784    864  butin : or 1
-chest           128    608  butin : page2
-exit            272    608
+barrel          240    640
+barrel          432    512  butin : or 2
+barrel          432    544
+barrel          528    224
+barrel          544    544  butin : page4, or 4
+barrel          624    192  butin : or 2
+barrel          656    832  butin : or 4
+barrel          672    304
+barrel          688    752  butin : or 3
+barrel          688    784  butin : or 1
+barrel          704    320  butin : or 2
+barrel          704    736  butin : page2, or 1
+barrel          720    256  butin : or 2
+barrel          752    912  butin : page5
+barrel          768    320
+barrel          864    288
+barrel          880    672  butin : or 4
+barrel          912    560  butin : page6, or 5
+barrel          928    560  butin : or 3, or 4
+barrel          944    592  butin : or 4, or 4
+chest           128    608  butin : or 12
+chest           480    208
+exit            704    304
 pics            368    448
 pics            400    320
 pics            400    560
 pics            640    448
-slim            160    512  niv 1  pv 16
-slim            176    480  niv 1  pv 16  butin : or 10, or 12, or 10
-slim            176    608  niv 1  pv 16
-slim            224    432  niv 1  pv 16
-slim            224    480  niv 1  pv 16  butin : or 7, or 15, or 10
-slim            544    592  niv 1  pv 16
-slim            560    288  niv 1  pv 16
-slim            624    128  niv 1  pv 16  butin : page6, or 15
-slim            704    336  niv 1  pv 16  butin : or 8
-slim            752    880  niv 1  pv 16  butin : page1, or 5
-slim            864    304  niv 1  pv 16  butin : or 12, or 13
-slim            864    320  niv 1  pv 16  butin : page4, or 13
-slim            896    320  niv 1  pv 16  butin : or 11, or 13
+slim            176    480  niv 1  pv 16  butin : page3, or 10, or 10
+slim            176    624  niv 1  pv 16
+slim            192    400  niv 1  pv 16  butin : or 14
+slim            256    656  niv 1  pv 16
+slim            272    640  niv 1  pv 16  butin : or 14
+slim            400    800  niv 1  pv 16  butin : or 15
+slim            448    768  niv 1  pv 16  butin : page1
+slim            480    864  niv 1  pv 16  butin : or 11
+slim            560    288  niv 1  pv 16  butin : page7, or 8, or 5
+slim            656    112  niv 1  pv 16  butin : page8
+slim            864    304  niv 1  pv 16  butin : or 13, or 11
+slim            864    320  niv 1  pv 16
+slim            880    400  niv 1  pv 16
 slim            896    336  niv 1  pv 16
+torch           224    352
+torch           272    352
+torch           288    624
+torch           288    672
+torch           416    896
+torch           496    656
+torch           576    240
+torch           608    176
+torch           736    784
+torch           800    256
+torch           880    832
+torch           896    272
+torch           912    928
+torch           928    688

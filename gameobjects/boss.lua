@@ -9,6 +9,7 @@ ItemManager.newBoss = function(tileX, tileY)
 
     local item = ItemManager.create(Assets.boss_run_anim, tileX, tileY, 32, 32)
     item.name = "boss"
+    item.light = DATA.LIGHT.boss
     item.solid = true -- item collide with player/mob ?
     item.canBeAttacked = true
     item.canDropPage = true -- il possède les 8 pages !

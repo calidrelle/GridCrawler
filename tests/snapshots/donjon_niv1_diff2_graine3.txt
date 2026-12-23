@@ -1,5 +1,5 @@
 taille 60x60
-spawn 55,32  sortie 44,46  or total 175
+spawn 35,52  sortie 56,32  or total 180
 tuiles (# mur, . sol, , couloir, ? autre) :
 ############################################################
 ############################################################
@@ -62,41 +62,56 @@ tuiles (# mur, . sol, , couloir, ? autre) :
 ############################################################
 ############################################################
 objets :
-barrel           64    224
-barrel           96    240  butin : page2, page3, page7, or 1
-barrel          208    256
-barrel          368     80
-barrel          368    688
-barrel          416    128  butin : or 5
-barrel          576    480  butin : or 2, or 4
-barrel          576    752  butin : or 2
-barrel          592    240  butin : or 3
-barrel          624    528  butin : or 4
-barrel          624    816  butin : or 1, or 4
-barrel          640    352  butin : or 3
-barrel          736    800  butin : or 4, or 5, or 4, or 3
-barrel          752    736  butin : or 4, or 2, or 5
-barrel          848    272
-barrel          848    544  butin : or 4
-barrel          864    576
-barrel          880    560
-chest           432    128
-exit            704    736
+barrel           80    224  butin : or 2
+barrel          128    288  butin : or 2
+barrel          304    624  butin : or 4
+barrel          320    640
+barrel          320    704  butin : page1, or 2, or 1
+barrel          336    192  butin : or 3, or 1
+barrel          352    720  butin : page8
+barrel          416    368  butin : page5, or 3
+barrel          480    224
+barrel          544    224  butin : page7, or 5, or 4
+barrel          544    256
+barrel          560    624  butin : or 3
+barrel          576    848  butin : or 1
+barrel          688    768
+barrel          784    256
+barrel          832    240  butin : page6, or 5
+chest           144    208  butin : or 12
+chest           304    624  butin : or 11
+chest           560    624  butin : page4, or 8
+exit            896    512
 pics            144    352
 pics            496    560
 pics            656    128
 pics            784    400
-slim            352    640  niv 1  pv 16
-slim            416    160  niv 1  pv 16  butin : page4, or 7
-slim            416    432  niv 1  pv 16  butin : or 9
-slim            480    256  niv 1  pv 16  butin : page6, page8, or 10
-slim            496    176  niv 1  pv 16  butin : or 8
-slim            512    256  niv 1  pv 16  butin : or 6, or 10, or 13, or 5
-slim            576    208  niv 1  pv 16
-slim            592    400  niv 1  pv 16  butin : or 9, or 6, or 14
-slim            592    560  niv 1  pv 16  butin : or 6
-slim            624    400  niv 1  pv 16
-slim            656    608  niv 1  pv 16
-slim            688    704  niv 1  pv 16
-slim            832    192  niv 1  pv 16  butin : or 6
-slim            896    240  niv 1  pv 16  butin : page1, page5, or 6
+slim            224    256  niv 1  pv 16  butin : or 12, or 10
+slim            320    112  niv 1  pv 16  butin : page2, or 12
+slim            368    432  niv 1  pv 16
+slim            368    432  niv 1  pv 16  butin : or 13, or 12
+slim            384    624  niv 1  pv 16
+slim            384    640  niv 1  pv 16  butin : or 6
+slim            432    448  niv 1  pv 16  butin : page3, or 6
+slim            560    192  niv 1  pv 16
+slim            624    464  niv 1  pv 16  butin : or 7
+slim            656    528  niv 1  pv 16
+slim            688    416  niv 1  pv 16  butin : or 12
+slim            832    224  niv 1  pv 16  butin : or 13
+slim            832    560  niv 1  pv 16  butin : or 10
+slim            880    256  niv 1  pv 16
+torch            96    304
+torch           224    192
+torch           320    752
+torch           400    640
+torch           416    224
+torch           416    336
+torch           560    320
+torch           608    176
+torch           640    800
+torch           672    608
+torch           688    832
+torch           800    816
+torch           816    288
+torch           816    480
+torch           912    496

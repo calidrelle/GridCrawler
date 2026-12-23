@@ -25,7 +25,7 @@ GridCrawler est un dungeon crawler 2D vue du dessus. Le joueur explore une succe
 | Menu | Menu principal : nouvelle partie, reprendre, magasins débloqués par difficulté, actes de bravoure, options, quitter |
 | Tuto | Écran d'explication des contrôles/mécaniques, y compris le fonctionnement de la sauvegarde |
 | Game | Écran de jeu principal (exploration, combat) |
-| Options | Réglages : volume, plein écran, échelle d'affichage, remapping des touches (dont l'affichage de la fiche perso) |
+| Options | Réglages : volume, plein écran, éclairage d'ambiance (oui/non), échelle d'affichage, remapping des touches (dont l'affichage de la fiche perso) |
 | Keys (options clavier) | Sous-écran dédié au remapping des touches |
 | Vendor (boutique) | Achat d'améliorations de statistiques entre deux niveaux, accès aux grilles de checkpoint, point de sauvegarde |
 | Bravoure | Liste des 20 actes de bravoure et de leur statut |
@@ -102,7 +102,8 @@ Système générique de buffs/debuffs à durée limitée, réappliquer une aura 
 - **Or (po)** : compteur séparé de l'inventaire, utilisé en boutique.
 - **Pages** : objectif de collection par niveau (8 pages), comptées séparément, condition de déblocage de la sortie.
 - **Décor destructible** : tonneaux et coffres, peuvent être détruits pour libérer de l'or et parfois une page.
-- **Décor non interactif** : tables, grandes tables, livres, torches (obstacles / ambiance).
+- **Décor non interactif** : tables, grandes tables, livres, torches (obstacles / ambiance). Dans les étages générés, 1 ou 2 torches murales par salle, posées sur un mur qui borde son sol et espacées d'au moins 3 cases.
+- **Éclairage d'ambiance** (option, actif par défaut) : la scène est légèrement assombrie et bleutée entre les lumières, et des halos chauds entourent le joueur, les torches (qui vacillent), le boss, les sorts (couleur selon leur effet) et l'or posé au sol. Seuls l'intérieur des salles, les couloirs et les murs qui les bordent sont éclairés ; la masse de mur au-delà reste à la lumière ambiante. Pour l'ambiance, pas pour la difficulté : le terrain reste bien visible partout.
 - **Pièges à pics** : infligent des dégâts au joueur s'il marche dessus sans avoir sauté juste avant ; placement contrôlé pour n'apparaître que dans des couloirs directs et jamais trop rapprochés les uns des autres ; cooldown entre deux déclenchements sur le même piège.
 - **Escalier / grille de sortie** : point de sortie du niveau, actif seulement une fois les 8 pages trouvées.
 
@@ -121,7 +122,7 @@ Accessible entre deux niveaux, la boutique est désormais une véritable pièce 
 
 Le jeu distingue trois formes de persistance, à ne pas confondre :
 
-1. **Options** (`options.sav`) : préférences utilisateur (volume, plein écran, échelle, mapping clavier) — persistées comme dans la version d'origine.
+1. **Options** (`options.sav`) : préférences utilisateur (volume, plein écran, échelle, mapping clavier, éclairage) — persistées comme dans la version d'origine.
 2. **Clés de checkpoint** (`keys.sav`) : la première fois que le joueur atteint le niveau 4, le niveau 7, ou le niveau du Boss, il reçoit une **clé** pour ce palier, propre à la difficulté en cours. Chaque clé enregistre un instantané des statistiques du joueur à cet instant (niveau, PV max, ATK, DEF, vitesse, or). Ces clés sont **permanentes** : elles ne sont jamais effacées automatiquement et permettent depuis le menu principal d'accéder directement au magasin de la difficulté concernée, puis d'utiliser la grille correspondante en boutique pour reprendre directement à ce palier avec les statistiques figées au moment de son obtention. Recommencer une partie n'efface pas ces clés.
 3. **Sauvegarde de progression** (`game.sav`) : sauvegarde temporaire, réécrite à chaque visite de la boutique (achat ou sortie), permettant de reprendre exactement où l'on s'était arrêté via le bouton "Reprendre" du menu (retour direct dans la boutique, pas dans le donjon). Cette sauvegarde est **effacée** dès que le joueur redescend réellement explorer un niveau, ou démarre une nouvelle partie — elle ne sert donc qu'à quitter et reprendre proprement entre deux niveaux, pas à sauvegarder en plein donjon.
 
