@@ -1,4 +1,3 @@
--- TODO: insérer cet écran dans les require de main.lua
 local this = {}
 
 local btnRetour

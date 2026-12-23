@@ -1,0 +1,20 @@
+TODO
+( ) Brancher Player.def dans ItemManager.doAttack (engine/itemManager.lua) : la DEF est
+    achetable en boutique mais jamais déduite des dégâts reçus
+( ) item.hit est du code mort : défini sur presque tous les gameobjects mais jamais appelé
+    (le combat passe par ItemManager.doAttack). Le supprimer ou le documenter comme vestige
+( ) screens/gamescreen.lua:213 : « if GameOver then » teste la table (toujours vraie) au
+    lieu de GameOver.status
+( ) Étendre les niveaux faits à la main (Tiled) à certains étages 1-9 (le boss et la
+    boutique le sont déjà)
+( ) Bonus : light shader
+--------------------------------------------------------------------------------
+DONE
+(/) 23/12/2026 01:52 screens/bravourescreen.lua:1 : retirer le commentaire TODO obsolète
+    (l'écran est déjà dans les require de main.lua)
+(/) 23/12/2026 01:51 Déplacer la TODOLIST du README dans todo.txt
+(/) 23/12/2026 01:48 CLAUDE.md et specs : retirer le bug kill100zombies, déjà corrigé
+(/) 26/07/2026 01:33 engine/Bravoure/kill100zombies.lua comparait son compteur au seuil
+    de kill100vampires au lieu du sien
+(/) 19/05/2020 01:42 Manque de challenge, porte et clef ? Remplacé par des checkpoints
+    par difficulté (niveaux 4, 7, Boss) repris depuis la boutique, sans porte ni clé en niveau

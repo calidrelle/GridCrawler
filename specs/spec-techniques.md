@@ -82,7 +82,6 @@ Module indépendant, un fichier par acte de bravoure, tous chargés explicitemen
 - Un acte est un objet créé par `Bravoure.create(name)` : statut (`ACTE_NA` / `ACTE_LOST` / `ACTE_WIN`), compteur optionnel (`counter`/`countToReach` pour les actes à seuil), horodatage d'obtention, état d'affichage temporaire (notification visible ~15s après déblocage), et un flag `toSave` (les 3 notifications liées à l'obtention d'une clé de checkpoint utilisent le même widget visuel mais ont `toSave = false` — elles ne comptent pas comme un des 20 actes listés dans `screens/bravourescreen.lua`).
 - API par acte : `.lost()` (passe en échec, seulement si pas déjà gagné), `.reset()` (repasse à `ACTE_NA`, seulement si en échec — utilisé pour les actes réinitialisables par niveau), `.increment(value)` (pour les actes à compteur), `.achived()` *(faute d'orthographe assumée dans le code)* (validation définitive, joue un son, sauvegarde immédiatement).
 - Les déclenchements sont dispersés dans le code métier concerné plutôt que centralisés : `engine/itemManager.lua` (dégâts/mort), `engine/aurasManager.lua` (statuts actifs), `gameobjects/*.lua` (`onDie` de chaque mob), `screens/shopscreen.lua` (achats), `screens/outside.lua` (bilan de fin de partie).
-- **Bug connu** : `engine/Bravoure/kill100zombies.lua` compare son propre compteur au seuil (`countToReach`) de `kill100vampires` au lieu du sien — sans conséquence observable car les deux valent 100.
 
 ### 2.10 Modules du moteur (`engine/`) — vue d'ensemble mise à jour
 
@@ -140,14 +139,11 @@ Convention de champs-fonctions systématiques (`item.hit`, `item.walkOver`, `ite
 
 1. **`Player.def` non branché** dans le calcul de dégâts (`ItemManager.doAttack`, `engine/itemManager.lua:414`) — stat affichée et achetable mais sans effet. *(Le bug historique de `master` sur la difficulté "Normale" est, lui, corrigé : `engine/itemManager.lua:417-423` utilise désormais un `if/elseif` correct par palier de difficulté.)*
 2. **`item.hit` est du code mort générique** (§2.4/§3.3) : présent sur la quasi-totalité des gameobjects (y compris les nouveaux : boss, squelette, vampire, grid, spell) mais jamais appelé. À nettoyer ou à documenter clairement comme vestige si un nouveau contributeur cherche à l'utiliser.
-3. **Bug mineur dans `engine/Bravoure/kill100zombies.lua`** (§2.9) : compare son compteur au seuil d'un autre acte. Sans impact observable actuellement (seuils identiques) mais fragile si les seuils divergent un jour.
-4. **`Assets.boss_fire_anim`** : les quads `animFire` et `animPrepareFire` du boss pointent vers les mêmes coordonnées de spritesheet (`engine/assets.lua`) — probablement un sprite de préparation d'attaque jamais dessiné distinctement, à vérifier visuellement si l'identification des phases du boss doit être améliorée.
-5. **Code mort / debug non nettoyé, hérité de `master`** :
+3. **`Assets.boss_fire_anim`** : les quads `animFire` et `animPrepareFire` du boss pointent vers les mêmes coordonnées de spritesheet (`engine/assets.lua`) — probablement un sprite de préparation d'attaque jamais dessiné distinctement, à vérifier visuellement si l'identification des phases du boss doit être améliorée.
+4. **Code mort / debug non nettoyé, hérité de `master`** :
    - `screens/gamescreen.lua` : condition `if GameOver then` teste la table elle-même (toujours vraie) au lieu de `GameOver.status`.
-   - `screens/bravourescreen.lua` porte encore un commentaire TODO obsolète (« insérer dans les require de main.lua ») alors que c'est déjà fait.
-6. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
-7. **README désynchronisé** : le TODO « porte et clef » n'a pas été mis à jour pour refléter le système de clés/checkpoints réellement implémenté (voir specs fonctionnelles §14.2).
-8. **Aucun test automatisé** dans le projet.
+5. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
+6. **Aucun test automatisé** dans le projet.
 
 ## 5. Recommandations pour les évolutions futures
 
@@ -156,5 +152,4 @@ Convention de champs-fonctions systématiques (`item.hit`, `item.walkOver`, `ite
 - **Continuer à suivre le pattern factory + fermeture** pour tout nouvel objet/aura, et le pattern FSM dédiée (comme pour le boss) pour toute nouvelle entité au comportement trop spécifique pour la FSM générique des mobs — ce sont les deux patterns qui ont bien scalé jusqu'ici sur des ajouts de contenu conséquents (boss, 2 mobs, 2 auras, système de sorts).
 - **Généraliser `buildFromTiled`** à `outside.tmx` si de nouveaux contenus fixes sont prévus pour cet écran, plutôt que de maintenir deux pipelines de contenu (image statique vs Tiled dynamique) en parallèle sans raison forte.
 - **S'appuyer sur `table.save`/`table.load` (`wile.lua`)** pour toute nouvelle donnée à persister plutôt que de réinventer un format texte ligne-par-ligne comme le fait encore `game.sav`/`options.sav` — le moteur générique existe déjà et est plus robuste à l'ajout de nouveaux champs.
-- **Mettre à jour le README** (TODO obsolète sur porte/clé) au moment où l'on retouche de toute façon la documentation ou le système de progression, pour éviter la confusion entre l'intention d'origine et ce qui a été réellement construit.
 - **Garder l'indentation à 4 espaces et les conventions de nommage en place** (§3.1) pour tout nouveau code ; pas de linter/formatter configuré actuellement — en installer un (ex. `luacheck`, `StyLua`) resterait une amélioration low-risk si le projet continue de grossir.

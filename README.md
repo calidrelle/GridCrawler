@@ -11,16 +11,14 @@ Lien youtube gameplay : https://www.youtube.com/watch?v=xIaNYg-BdKI
 Lien playlist youtube : https://www.youtube.com/watch?v=rASBcyMtc7g&list=PL8QJUy9inf1ZKqPHymntiBNjwBp8Wnt6E
 
 
-# Commances GIT
+# Commandes GIT
 
 Pour créer un tag : git tag -a v0.2 -m "Version 0.2"
 Pour push le tag  : git push --tags
 pour le changelog : git log --oneline --decorate
 
 # TODOLIST
-( ) Manque de challenge, porte et clef ?
-( ) Certains niveaux fait à la main
-( ) bonus: light shader
+Voir [todo.txt](todo.txt)
 
 # Lien web utiles
 Gauntlet : https://www.youtube.com/watch?v=QEEkCTD8zVI

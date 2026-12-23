@@ -149,9 +149,7 @@ Trois niveaux sélectionnables au menu : **Facile, Normal, Difficile**. Affecte 
 Ces points sont documentés ici pour information — à corriger ou assumer consciemment lors des prochaines évolutions :
 
 1. **Statistique Défense (DEF) inactive** : achetable en boutique et affichée sur la fiche du joueur, mais n'intervient toujours pas dans le calcul des dégâts reçus.
-2. **README non mis à jour** : l'item TODO historique « porte et clef » reste listé comme non fait dans le README de `dev`, alors que le système de clés/checkpoints implémenté (§11) répond à un besoin voisin (plus de challenge/progression structurée) sans être une mécanique de porte verrouillée classique en niveau.
-3. **Acte de bravoure "kill100zombies"** : erreur de configuration interne (compare son compteur au seuil d'un autre acte) — sans conséquence observable car les deux seuils sont identiques (100).
-4. Point du TODO d'origine toujours non implémenté : shader de lumière dynamique (idée bonus jamais réalisée).
+2. Point du TODO d'origine toujours non implémenté : shader de lumière dynamique (idée bonus jamais réalisée).
 
 ## 15. Historique de la difficulté "Normale" (résolu)
 

@@ -55,12 +55,11 @@ Ces anomalies sont documentées en détail dans les specs (fonctionnelles et tec
 
 - **`Player.def` (défense)** est visible/achetable en boutique mais n'est jamais soustrait aux dégâts reçus (`ItemManager.doAttack`) — stat sans effet actuel. *(Le bug historique sur la difficulté "Normale" présent sur `master`, lui, a été corrigé sur `dev`.)*
 - **`item.hit` est du code mort** : tous les gameobjects définissent ce champ (souvent vide) par convention, mais il n'est **jamais appelé nulle part** dans le moteur — le combat passe directement par `ItemManager.doAttack` (appelé depuis `sword.lua`, `spell.lua`, `pics.lua`, l'IA des mobs). Ne pas chercher à brancher un comportement dessus en pensant qu'il est actif.
-- `engine/Bravoure/kill100zombies.lua` compare son compteur au seuil de `kill100vampires` au lieu du sien (sans conséquence pratique, les deux valent 100).
 - `screens/gamescreen.lua` : `if GameOver then` teste la table elle-même (toujours vraie) au lieu de `GameOver.status` — bug cosmétique hérité de `master`, toujours présent.
-- Le README n'a pas été mis à jour pour refléter le système de clés/checkpoints : l'item TODO « porte et clef » y reste non coché, alors qu'un système différent (checkpoints par difficulté, pas de porte/clé en niveau) a été implémenté.
 
 ## Conventions de collaboration
 
+- Les tâches à faire (et faites) sont suivies dans [todo.txt](todo.txt) : c'est là qu'on note les idées et les bugs connus, pas dans le README (qui renvoie vers ce fichier). Ne pas supprimer `README.md` pour autant : `DevMode()` dépend de sa présence.
 - Le code existant est en anglais (identifiants) avec des commentaires en français — rester cohérent avec l'existant.
 - Pas de framework de test en place. Toute vérification de changement se fait en lançant le jeu manuellement (voir "Lancer le jeu" ci-dessus) — teste toujours le comportement en jeu avant de considérer une tâche terminée.
 - Le projet n'a pas de linter/formatter configuré. Respecter le style en place (indentation 4 espaces, conventions de nommage — voir specs techniques) plutôt que d'introduire un style différent localement.
