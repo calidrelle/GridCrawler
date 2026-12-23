@@ -13,7 +13,7 @@ this.update = function(dt)
         alpha = alpha + dt / 2
     end
     Background.setAlpha(alpha)
-    MUSICPLAYER:setVolume(alpha * OPTIONS.volume / 100)
+    MUSICPLAYER:setVolume(alpha * OPTIONS.musicVolume())
 end
 
 this.draw = function()
@@ -24,7 +24,7 @@ end
 
 this.keypressed = function(key)
     if key == "return" or key == "kpenter" then
-        MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+        MUSICPLAYER:setVolume(OPTIONS.musicVolume())
         ScreenManager.setScreen("TUTO")
     end
 end

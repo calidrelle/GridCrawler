@@ -10,7 +10,7 @@ this.load = function()
 
   MUSICPLAYER:stop()
   MUSICPLAYER = love.audio.newSource("sons/24_v2.mp3", "stream")
-  MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+  MUSICPLAYER:setVolume(OPTIONS.musicVolume())
   MUSICPLAYER:play()
 
   ItemManager.reset()

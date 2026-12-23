@@ -89,7 +89,7 @@ this.load = function()
 
     MUSICPLAYER:stop()
     MUSICPLAYER = love.audio.newSource("sons/16.mp3", "stream")
-    MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+    MUSICPLAYER:setVolume(OPTIONS.musicVolume())
     MUSICPLAYER:play()
 
     GUI.addInfoBull("Bonjour Aventurier ! Approche-toi, j'ai des informations à te donner !", 6)

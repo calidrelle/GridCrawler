@@ -112,6 +112,22 @@ T.test("options.sav d'une ancienne version (sans la touche de la fiche perso) : 
     T.eq(OPTIONS.FIRE, "rctrl")
 end)
 
+T.test("volume de la musique : courbe quadratique (crans réguliers à l'oreille)", function()
+    for _, c in ipairs({ { 0, 0 }, { 10, 0.01 }, { 50, 0.25 }, { 100, 1 } }) do
+        OPTIONS.volume = c[1]
+        T.near(OPTIONS.musicVolume(), c[2], "réglage " .. c[1])
+    end
+end)
+
+T.test("volume de la musique : la courbe est appliquée en boutique et en fin de partie", function()
+    OPTIONS.volume = 50
+    Player.level = 3
+    ScreenManager.setScreen("VENDOR")
+    T.near(MUSICPLAYER:getVolume(), 0.25, "boutique")
+    ScreenManager.setScreen("OUTSIDE")
+    T.near(MUSICPLAYER:getVolume(), 0.25, "fin de partie")
+end)
+
 T.test("options.sav : l'option d'éclairage est sauvegardée", function()
     T.eq(OPTIONS.lighting, true, "active par défaut")
     OPTIONS.lighting = false

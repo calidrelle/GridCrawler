@@ -101,7 +101,7 @@ function love.load()
 
     MUSICPLAYER = musicIntro
     MUSICPLAYER:play()
-    MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+    MUSICPLAYER:setVolume(OPTIONS.musicVolume())
 
     ScreenManager.setScreen("SPLASH")
 
@@ -171,7 +171,7 @@ local function updateMusic()
     if not MUSICPLAYER:isPlaying() then
         local n = math.random(#musicLoops)
         MUSICPLAYER = musicLoops[n]
-        MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+        MUSICPLAYER:setVolume(OPTIONS.musicVolume())
         MUSICPLAYER:play()
     end
 end

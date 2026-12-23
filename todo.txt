@@ -17,8 +17,10 @@ TODO
 ( ) Butin caché rangé en (-1, -1) dans la liste des objets : le stocker à part dans le lootTable du porteur, hors de la liste parcourue
 ( ) Tests niveau 3 : scénarios complets pilotés par un harnais UDP persistant (touches réelles, enchaînement des écrans), si les tests actuels ne suffisent plus
 ( ) build.cmd copie aussi tests/ dans le .love (xcopy *.lua /s) : l'exclure du paquet
+( ) Volume des effets sonores : aujourd'hui toujours à fond, le réglage « Musique » ne touche que la musique (ajouter un réglage Effets, avec la même courbe quadratique)
 --------------------------------------------------------------------------------
 DONE
+(/) 23/12/2026 23:12 Volume de la musique sur une courbe quadratique (OPTIONS.musicVolume) au lieu de linéaire : 50 % => -12 dB au lieu de -6 dB, crans réguliers à l'oreille
 (/) 23/12/2026 22:40 Bonus : light shader -> éclairage d'ambiance par calque de lumière (engine/lighting.lua) : halos du joueur, des torches, sorts, boss et or, masse de mur au-delà des salles non éclairée, option Lumière oui/non, torches murales générées dans les salles ; harnais de capture scripts/shot.py + tests/shots.lua
 (/) 23/12/2026 22:21 Suppression du code mort item.hit : défini sur 22 gameobjects et le modèle _newObject.lua mais jamais appelé (le combat passe par ItemManager.doAttack)
 (/) 23/12/2026 22:13 Brancher Player.def dans ItemManager.doAttack (engine/itemManager.lua) : chaque point acheté au-delà de la DEF de départ (2) divise les coups reçus par 1 + 0,1 par point, le saignement l'ignore (DATA.DEF_BASE / DEF_COEF)

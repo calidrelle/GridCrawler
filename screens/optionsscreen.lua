@@ -9,6 +9,13 @@ OPTIONS.DIFFICULTY = 0
 
 love.window.setMode(1280, 768)
 
+-- Volume réellement appliqué à la musique (0 à 1) : courbe quadratique du réglage
+-- (0 à 100), car l'oreille perçoit le volume de façon logarithmique. Avec des crans
+-- de 10 %, chaque cran s'entend à peu près pareil (50 % => -12 dB au lieu de -6 dB).
+OPTIONS.musicVolume = function()
+    return (OPTIONS.volume / 100) ^ 2
+end
+
 OPTIONS.applyValues = function()
     love.window.setFullscreen(OPTIONS.fullscreen)
     WIDTH = love.graphics.getWidth()
@@ -117,14 +124,14 @@ this.update = function(dt)
     if btnVolDec.clicked then
         if OPTIONS.volume > 0 then
             OPTIONS.volume = OPTIONS.volume - 10
-            MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+            MUSICPLAYER:setVolume(OPTIONS.musicVolume())
         end
     end
 
     if btnVolInc.clicked then
         if OPTIONS.volume < 100 then
             OPTIONS.volume = OPTIONS.volume + 10
-            MUSICPLAYER:setVolume(OPTIONS.volume / 100)
+            MUSICPLAYER:setVolume(OPTIONS.musicVolume())
         end
     end
 

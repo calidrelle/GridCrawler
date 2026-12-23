@@ -25,7 +25,7 @@ GridCrawler est un dungeon crawler 2D vue du dessus. Le joueur explore une succe
 | Menu | Menu principal : nouvelle partie, reprendre, magasins débloqués par difficulté, actes de bravoure, options, quitter |
 | Tuto | Écran d'explication des contrôles/mécaniques, y compris le fonctionnement de la sauvegarde |
 | Game | Écran de jeu principal (exploration, combat) |
-| Options | Réglages : volume, plein écran, éclairage d'ambiance (oui/non), échelle d'affichage, remapping des touches (dont l'affichage de la fiche perso) |
+| Options | Réglages : volume de la musique (par crans de 10 %, appliqué selon une courbe quadratique pour des crans réguliers à l'oreille ; les effets sonores restent à plein volume), plein écran, éclairage d'ambiance (oui/non), échelle d'affichage, remapping des touches (dont l'affichage de la fiche perso) |
 | Keys (options clavier) | Sous-écran dédié au remapping des touches |
 | Vendor (boutique) | Achat d'améliorations de statistiques entre deux niveaux, accès aux grilles de checkpoint, point de sauvegarde |
 | Bravoure | Liste des 20 actes de bravoure et de leur statut |
