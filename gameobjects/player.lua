@@ -358,8 +358,7 @@ end
 this.drawFichePerso = function()
     local xpos = PIXELLARGE + 20 * SCALE
     local ypos = 80 * SCALE
-    local img = love.graphics.newImage("images/bg_stats.png")
-    love.graphics.draw(img, xpos - TILESIZE, ypos - 4)
+    love.graphics.draw(Assets.bg_stats, xpos - TILESIZE, ypos - 4)
     love.graphics.setFont(Font20)
     love.graphics.setColor(0, 0, 0, 1)
     local stats = {}

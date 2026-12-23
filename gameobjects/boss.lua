@@ -37,12 +37,15 @@ ItemManager.newBoss = function(tileX, tileY)
     item.angleAtk2 = 0
     item.deltaAngleAtk2 = 0
 
+    -- Délai entre deux invocations : plus long en difficulté basse. Gardé sur le
+    -- boss : DATA.boss n'est pas modifié (sinon il s'allongerait à chaque tentative)
+    item.addPopDelay = DATA.boss.addPopTimer
     if OPTIONS.DIFFICULTY == 2 then
-        DATA.boss.addPopTimer = DATA.boss.addPopTimer + 5
+        item.addPopDelay = item.addPopDelay + 5
     elseif OPTIONS.DIFFICULTY == 1 then
-        DATA.boss.addPopTimer = DATA.boss.addPopTimer + 10
+        item.addPopDelay = item.addPopDelay + 10
     end
-    item.addPopTimer = DATA.boss.addPopTimer
+    item.addPopTimer = item.addPopDelay
 
     item.hit = function(other)
     end
@@ -224,7 +227,7 @@ ItemManager.newBoss = function(tileX, tileY)
         -- pop des adds
         item.addPopTimer = item.addPopTimer - dt
         if item.addPopTimer <= 0 then
-            item.addPopTimer = DATA.boss.addPopTimer
+            item.addPopTimer = item.addPopDelay
             local slim = ItemManager.newSlim(Map.grid.x * TILESIZE, Map.grid.y * TILESIZE, 1)
             table.insert(item.slims, slim)
         end

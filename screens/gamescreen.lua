@@ -6,23 +6,8 @@ Boss = nil
 local btnRestart = nil
 local clignotementLowLife = 0
 
-this.restartGame = function()
-    -- Après un gameover, on recréé un perso tout neuf
-    print("restartGame")
-    Assets.init()
-    Bravoure.init()
-    Player.createNew()
-    this.startNewLevel()
-    OPTIONS.DIFFICULTY = 0
-    GameOver.status = false
-    GameOver.timer = 0
-    ScreenManager.started = false
-    ScreenManager.setScreen("MENU")
-end
-
-this.startNewLevel = function()
-    print("startNewLevel")
-    Assets.init()
+-- Vide le niveau en cours, sans en générer de nouveau
+local function clearLevel()
     Map = nil
     Player.resetAnims()
     ItemManager.reset()
@@ -31,6 +16,24 @@ this.startNewLevel = function()
     Player.gridOpened = false
     GameOver.status = false
     GameOver.timer = 0
+end
+
+this.restartGame = function()
+    -- Après un gameover, on recréé un perso tout neuf
+    print("restartGame")
+    Bravoure.init()
+    Player.createNew()
+    -- Le niveau 1 n'est pas généré ici : il le sera par load() en entrant dans
+    -- l'écran GAME, avec la difficulté choisie entre-temps au menu
+    clearLevel()
+    OPTIONS.DIFFICULTY = 0
+    ScreenManager.started = false
+    ScreenManager.setScreen("MENU")
+end
+
+this.startNewLevel = function()
+    print("startNewLevel")
+    clearLevel()
     this.load()
 end
 
@@ -210,7 +213,7 @@ this.draw = function()
     Inventory.draw()
     drawMinimap()
 
-    if GameOver then
+    if GameOver.status then
         love.graphics.setColor(1, 1, 1, GameOver.timer)
         love.graphics.draw(Assets.GameOver, (PIXELLARGE - Assets.GameOver:getWidth()) / 2, (HEIGHT - Assets.GameOver:getHeight()) / 2)
     end

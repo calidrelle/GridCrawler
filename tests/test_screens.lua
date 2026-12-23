@@ -52,6 +52,63 @@ T.test("NEXTLEVEL : nouveau niveau généré, sauvegarde temporaire effacée", f
     play(0.5)
 end)
 
+local MOBS = { slim = true, goblin = true, zombie = true, vampire = true, squelette = true }
+
+local function countMobs()
+    local n = 0
+    for _, item in ipairs(ItemManager.getItems()) do
+        if MOBS[item.name] then
+            n = n + 1
+        end
+    end
+    return n
+end
+
+T.test("bug : l'image de Game Over n'est dessinée qu'après la mort du joueur", function()
+    Fixture.buildLevel(2, 2, 5)
+    local gameScreen = require("screens.gamescreen")
+    gameScreen.load()
+    local draws = Fixture.spy(love.graphics, "draw")
+    local function gameOverDrawn()
+        for _, call in ipairs(draws.calls) do
+            if call[1] == Assets.GameOver then
+                return true
+            end
+        end
+        return false
+    end
+    gameScreen.draw()
+    T.eq(gameOverDrawn(), false, "partie en cours")
+    GameOver.status = true
+    GameOver.timer = 1
+    gameScreen.draw()
+    T.eq(gameOverDrawn(), true, "après la mort")
+end)
+
+T.test("bug : après un Game Over, le niveau 1 suit la difficulté choisie ensuite", function()
+    OPTIONS.DIFFICULTY = 3
+    require("screens.gamescreen").restartGame() -- bouton « Rejouer » ou NEWGAME
+    OPTIONS.DIFFICULTY = 1 -- choix « Facile » au menu
+    ScreenManager.setScreen("GAME")
+    T.eq(countMobs(), math.floor(10 + 1 * 1.4 + 1 * 1.5), "monstres du mode Facile")
+    T.eq(#ItemManager.getPics(), math.ceil((1 * 1 + 5) / 2), "pics du mode Facile")
+end)
+
+T.test("bug : la boutique repart d'une liste d'améliorations vide à chaque visite", function()
+    DATA.sell1, DATA.sell2 = 1, 2
+    ScreenManager.setScreen("VENDOR")
+    ScreenManager.setScreen("VENDOR")
+    T.eq(#require("screens.shopscreen").getStats(), 2)
+end)
+
+T.test("bug : images et sons chargés une seule fois, pas à chaque niveau ni après un Game Over", function()
+    local inits = Fixture.spy(Assets, "init")
+    Player.level = 2
+    ScreenManager.setScreen("NEXTLEVEL")
+    require("screens.gamescreen").restartGame()
+    T.eq(#inits.calls, 0)
+end)
+
 T.test("NEWGAME : retour au menu avec un joueur neuf", function()
     Player.level = 6
     Inventory.setPo(500)

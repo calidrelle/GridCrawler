@@ -22,6 +22,7 @@ Assets.init = function()
     Assets.shop = love.graphics.newImage("images/shop.png")
     Assets.lowlife = love.graphics.newImage("images/lowlife.png")
     Assets.cadre_acte = love.graphics.newImage("images/cadre_actes.png")
+    Assets.bg_stats = love.graphics.newImage("images/bg_stats.png")
 
     -- SPRITESHEET
     sheet = love.graphics.newImage("images/SpriteSheet.png")

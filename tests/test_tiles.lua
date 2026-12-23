@@ -8,9 +8,16 @@ local function viewport(quad)
 end
 
 T.test("getQuadFromId : position de la tuile dans la planche (28 tuiles par ligne)", function()
-    -- ids multiples de 28 volontairement absents : bug connu (todo.txt)
-    local cases = { { 1, 0, 0 }, { 2, 16, 0 }, { 29, 0, 16 }, { 59, 32, 32 }, { 90, 80, 48 } }
+    local cases = { { 1, 0, 0 }, { 2, 16, 0 }, { 27, 416, 0 }, { 29, 0, 16 }, { 59, 32, 32 }, { 90, 80, 48 } }
     for _, c in ipairs(cases) do
+        local x, y = viewport(Tile.getQuadFromId(c[1]))
+        T.eq(x, c[2], "x de l'id " .. c[1])
+        T.eq(y, c[3], "y de l'id " .. c[1])
+    end
+end)
+
+T.test("bug : getQuadFromId pour les ids multiples de 28 (dernière tuile de chaque ligne)", function()
+    for _, c in ipairs({ { 28, 432, 0 }, { 56, 432, 16 }, { 84, 432, 32 } }) do
         local x, y = viewport(Tile.getQuadFromId(c[1]))
         T.eq(x, c[2], "x de l'id " .. c[1])
         T.eq(y, c[3], "y de l'id " .. c[1])
@@ -33,6 +40,12 @@ T.test("createFromId : un id inconnu arrête le chargement", function()
     T.raises(function()
         Tile.createFromId(1000)
     end)
+end)
+
+T.test("bug : le message d'erreur d'un id inconnu donne l'id et sa position dans la planche", function()
+    local ok, err = pcall(Tile.createFromId, 1000)
+    T.eq(ok, false)
+    T.ok(tostring(err):find("Tile id inconnu : 1000", 1, true), tostring(err))
 end)
 
 T.test("palette de sol : niveaux 1-3, 4-6, 7 et plus", function()

@@ -158,6 +158,13 @@ T.test("8 pages ramassées : la grille s'ouvre", function()
     T.eq(Player.gridOpened, true)
 end)
 
+T.test("bug : la fiche perso ne recharge pas d'image à chaque affichage", function()
+    local loads = Fixture.spy(love.graphics, "newImage")
+    Player.drawFichePerso()
+    Player.drawFichePerso()
+    T.eq(#loads.calls, 0)
+end)
+
 T.test("mort : animation jouée, puis Game Over", function()
     room()
     Player.pv = 0

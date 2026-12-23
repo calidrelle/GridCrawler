@@ -23,8 +23,14 @@ local function addStat(id, name, cost, value, item)
     table.insert(stats, stat)
 end
 
+-- Améliorations proposées par la boutique (lecture seule, pour les tests)
+this.getStats = function()
+    return stats
+end
+
 this.load = function()
     -- love.mouse.setVisible(false)
+    stats = {} -- les améliorations de la visite précédente ne sont plus en vente
     btnQuitter = GUI.addButton("Quitter", WIDTH - 80 * SCALE, HEIGHT - 30 * SCALE)
     Inventory.removePages() -- On vide les pages de l'inventaire
     ItemManager.reset()

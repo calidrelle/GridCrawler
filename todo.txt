@@ -1,15 +1,6 @@
 TODO
 ( ) Brancher Player.def dans ItemManager.doAttack (engine/itemManager.lua) : la DEF est achetable en boutique mais jamais déduite des dégâts reçus
 ( ) item.hit est du code mort : défini sur presque tous les gameobjects mais jamais appelé (le combat passe par ItemManager.doAttack). Le supprimer ou le documenter comme vestige
-( ) screens/gamescreen.lua:213 : « if GameOver then » teste la table (toujours vraie) au lieu de GameOver.status
-( ) Bug : après un Game Over, le niveau 1 est généré avec la difficulté de la partie précédente (restartGame crée la Map avant de remettre DIFFICULTY à 0, et load() ne la régénère pas) - screens/gamescreen.lua
-( ) Bug : DATA.boss.addPopTimer est modifié à chaque création du boss (+5 s en Normal, +10 s en Facile) : le délai des invocations s'allonge à chaque tentative - gameobjects/boss.lua
-( ) Bug : la liste stats de la boutique n'est jamais vidée, elle grossit à chaque visite - screens/shopscreen.lua
-( ) Bug : la touche de la fiche perso (SHOWCARAC) se remappe mais n'est pas sauvegardée dans options.sav - screens/optionsscreen.lua
-( ) Bug : drawFichePerso recharge images/bg_stats.png à chaque image (TAB maintenu, et en permanence dans la boutique) : charger l'image une fois dans Assets - gameobjects/player.lua
-( ) Bug : tile.getQuadFromId donne une mauvaise tuile pour les ids multiples de 28, et le message d'erreur des ids inconnus plante lui-même (quad.qx) - engine/tile.lua
-( ) Bug : Assets.init() recharge toutes les images et les sons à chaque niveau (deux fois après un Game Over) - screens/gamescreen.lua
-( ) Bug mineur : createRooms place les salles en Y avec map.width au lieu de map.height (sans effet tant que la carte est carrée) - engine/dungeonBuilder.lua
 ( ) Perf : pathfinding A* recalculé à chaque image par chaque monstre en chasse, avec remise à zéro des 3600 cases et table.contains (coût quadratique). Recalculer toutes les ~0,3 s ou quand le joueur change de case, marquer les cases vues par un indicateur, ne remettre à zéro que les cases visitées - engine/pathfinder.lua
 ( ) Registre unique des monstres (nom -> fabrique, stats, niveaux, son) : aujourd'hui ajouter un monstre touche au moins 6 endroits, et les 5 createSlims/Goblins/... de dungeonBuilder sont identiques
 ( ) Tiled : remplacer les ids écrits en dur (engine/tile.lua, buildFromTiled) par des propriétés posées sur les tuiles dans Tiled (type=wall, item=barrel...) - préalable à l'extension des niveaux faits main
@@ -29,6 +20,15 @@ TODO
 ( ) build.cmd copie aussi tests/ dans le .love (xcopy *.lua /s) : l'exclure du paquet
 --------------------------------------------------------------------------------
 DONE
+(/) 23/12/2026 02:27 screens/gamescreen.lua:213 : « if GameOver then » teste la table (toujours vraie) au lieu de GameOver.status
+(/) 23/12/2026 02:27 Bug : après un Game Over, le niveau 1 est généré avec la difficulté de la partie précédente (restartGame crée la Map avant de remettre DIFFICULTY à 0, et load() ne la régénère pas) - screens/gamescreen.lua
+(/) 23/12/2026 02:27 Bug : DATA.boss.addPopTimer est modifié à chaque création du boss (+5 s en Normal, +10 s en Facile) : le délai des invocations s'allonge à chaque tentative - gameobjects/boss.lua
+(/) 23/12/2026 02:27 Bug : la liste stats de la boutique n'est jamais vidée, elle grossit à chaque visite - screens/shopscreen.lua
+(/) 23/12/2026 02:27 Bug : la touche de la fiche perso (SHOWCARAC) se remappe mais n'est pas sauvegardée dans options.sav - screens/optionsscreen.lua
+(/) 23/12/2026 02:27 Bug : drawFichePerso recharge images/bg_stats.png à chaque image (TAB maintenu, et en permanence dans la boutique) : charger l'image une fois dans Assets - gameobjects/player.lua
+(/) 23/12/2026 02:27 Bug : tile.getQuadFromId donne une mauvaise tuile pour les ids multiples de 28, et le message d'erreur des ids inconnus plante lui-même (quad.qx) - engine/tile.lua
+(/) 23/12/2026 02:27 Bug : Assets.init() recharge toutes les images et les sons à chaque niveau (deux fois après un Game Over) - screens/gamescreen.lua
+(/) 23/12/2026 02:27 Bug mineur : createRooms place les salles en Y avec map.width au lieu de map.height (sans effet tant que la carte est carrée) - engine/dungeonBuilder.lua
 (/) 23/12/2026 02:19 Tests automatisés : lanceur dans LÖVE (scripts/run_tests.py, session de test séparée), tests unitaires, tests de fumée des écrans, simulations et références de génération (tests/snapshots/)
 (/) 23/12/2026 01:52 screens/bravourescreen.lua:1 : retirer le commentaire TODO obsolète (l'écran est déjà dans les require de main.lua)
 (/) 23/12/2026 01:51 Déplacer la TODOLIST du README dans todo.txt

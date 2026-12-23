@@ -40,7 +40,7 @@ Toujours pas de POO à métatables : le pattern **factory + fermetures** décrit
 
 ### 2.5 Boss — une FSM dédiée hors du pattern générique
 
-`gameobjects/boss.lua` ne s'appuie pas sur l'IA à états générique des mobs (état `MOBSTATES.MANAGED`, voir §2.4). Il implémente sa propre machine à états (`item.atkStatus`) : `SEEK` (poursuite via pathfinding, réutilise `item.updateState` pour cette seule phase) → `PREPARE` (2s) → `ATTAQUE1` ou `ATTAQUE2` en alternance stricte (10s) → `REGEN` (7s, seule phase où le boss est attaquable) → retour à `SEEK`. Une invocation périodique de renforts (slims) tourne en parallèle sur un timer indépendant des phases d'attaque, avec une fréquence dépendant de la difficulté (`item.addPopTimer`, base 30s + bonus en facile/normal). Les renforts sont tous désactivés à la mort du boss.
+`gameobjects/boss.lua` ne s'appuie pas sur l'IA à états générique des mobs (état `MOBSTATES.MANAGED`, voir §2.4). Il implémente sa propre machine à états (`item.atkStatus`) : `SEEK` (poursuite via pathfinding, réutilise `item.updateState` pour cette seule phase) → `PREPARE` (2s) → `ATTAQUE1` ou `ATTAQUE2` en alternance stricte (10s) → `REGEN` (7s, seule phase où le boss est attaquable) → retour à `SEEK`. Une invocation périodique de renforts (slims) tourne en parallèle sur un timer indépendant des phases d'attaque, avec une fréquence dépendant de la difficulté (`item.addPopDelay` : `DATA.boss.addPopTimer`, 30 s, + 10 s en Facile / + 5 s en Normal ; `DATA.boss` n'est pas modifié). Les renforts sont tous désactivés à la mort du boss.
 
 Le boss utilise `gameobjects/spell.lua` (`ItemManager.newSpell`) comme projectile générique pour ses deux types d'attaque (motif dispersé à angles aléatoires vs. motif rotatif en 3 branches + cercles statiques) — un sort inflige un léger dégât direct et une aura de statut aléatoire au contact du joueur.
 
@@ -58,7 +58,7 @@ Trois mécanismes distincts, tous construits sur le moteur de sérialisation de 
 
 | Fichier | Portée | Écrit par | Effacé par |
 |---|---|---|---|
-| `options.sav` | Préférences utilisateur (volume, plein écran, échelle, touches) | `screens/optionsscreen.lua` (`OPTIONS.save/load`), inchangé depuis `master` | jamais automatiquement |
+| `options.sav` | Préférences utilisateur (volume, plein écran, échelle, touches) | `screens/optionsscreen.lua` (`OPTIONS.save/load`) ; sur `dev`, 10e ligne ajoutée pour la touche de la fiche perso (absente des anciens fichiers : touche par défaut) | jamais automatiquement |
 | `keys.sav` | Checkpoints permanents par difficulté (niveau 4/7/Boss), avec snapshot de stats | `gameobjects/player.lua` (`Player.addKey`), déclenché depuis `screens/gamescreen.lua` à l'arrivée sur le niveau concerné | jamais automatiquement |
 | `game.sav` | Progression temporaire (niveau, or, stats, timers par niveau) | `engine/data.lua` (`DATA.SaveGame`), appelé à chaque achat ou sortie de boutique | `DATA.DeleteSave()`, appelé sur `NEWGAME` et `NEXTLEVEL` |
 | `bravoure.sav.txt` | État des actes de bravoure débloqués | `engine/Bravoure/bravoure.lua` (`Bravoure.save`), à chaque changement de statut d'un acte | jamais automatiquement |
@@ -140,10 +140,8 @@ Convention de champs-fonctions systématiques (`item.hit`, `item.walkOver`, `ite
 1. **`Player.def` non branché** dans le calcul de dégâts (`ItemManager.doAttack`, `engine/itemManager.lua:414`) — stat affichée et achetable mais sans effet. *(Le bug historique de `master` sur la difficulté "Normale" est, lui, corrigé : `engine/itemManager.lua:417-423` utilise désormais un `if/elseif` correct par palier de difficulté.)*
 2. **`item.hit` est du code mort générique** (§2.4/§3.3) : présent sur la quasi-totalité des gameobjects (y compris les nouveaux : boss, squelette, vampire, grid, spell) mais jamais appelé. À nettoyer ou à documenter clairement comme vestige si un nouveau contributeur cherche à l'utiliser.
 3. **`Assets.boss_fire_anim`** : les quads `animFire` et `animPrepareFire` du boss pointent vers les mêmes coordonnées de spritesheet (`engine/assets.lua`) — probablement un sprite de préparation d'attaque jamais dessiné distinctement, à vérifier visuellement si l'identification des phases du boss doit être améliorée.
-4. **Code mort / debug non nettoyé, hérité de `master`** :
-   - `screens/gamescreen.lua` : condition `if GameOver then` teste la table elle-même (toujours vraie) au lieu de `GameOver.status`.
-5. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
-6. **Tests automatisés encore partiels** : tests unitaires, tests de fumée des écrans, simulations et références de génération sont en place (voir CLAUDE.md, « Tests automatisés ») ; pas encore de scénarios complets pilotés au clavier (harnais UDP).
+4. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
+5. **Tests automatisés encore partiels** : tests unitaires, tests de fumée des écrans, simulations et références de génération sont en place (voir CLAUDE.md, « Tests automatisés ») ; pas encore de scénarios complets pilotés au clavier (harnais UDP).
 
 ## 5. Recommandations pour les évolutions futures
 

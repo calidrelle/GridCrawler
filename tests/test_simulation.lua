@@ -94,6 +94,22 @@ T.test("boss : poursuite, préparation, attaques en alternance, régénération,
     T.ok(Boss.pv > 0, "le boss n'a pas été touché")
 end)
 
+T.test("bug : délai des invocations du boss selon la difficulté, sans modifier DATA", function()
+    local base = DATA.boss.addPopTimer
+    local bonus = { [1] = 10, [2] = 5, [3] = 0 }
+    for _, difficulty in ipairs({ 2, 2, 1, 1, 3 }) do -- plusieurs tentatives de suite
+        Fixture.buildBossLevel(difficulty, 1)
+        T.eq(Boss.addPopTimer, base + bonus[difficulty], "difficulté " .. difficulty)
+    end
+    T.eq(DATA.boss.addPopTimer, base, "DATA inchangé")
+    -- après une invocation, le délai repart de la même valeur
+    Fixture.buildBossLevel(2, 1)
+    Boss.addPopTimer = 0.01
+    Boss.update(0.02)
+    T.eq(#Boss.slims, 1, "une invocation")
+    T.eq(Boss.addPopTimer, base + bonus[2])
+end)
+
 T.test("boss : mort, effondrement puis disparition, invocations détruites", function()
     Fixture.buildBossLevel(2, 1)
     gameScreen.load()

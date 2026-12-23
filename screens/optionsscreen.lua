@@ -37,6 +37,7 @@ OPTIONS.save = function()
     add(OPTIONS.RIGHT)
     add(OPTIONS.JUMP)
     add(OPTIONS.FIRE)
+    add(OPTIONS.SHOWCARAC)
 
     love.filesystem.write("options.sav", strOptions)
     GUI.addInfoBull("Options sauvegardées", 3, HEIGHT - 200, true)
@@ -61,6 +62,9 @@ OPTIONS.load = function()
     OPTIONS.RIGHT = opt[7]
     OPTIONS.JUMP = opt[8]
     OPTIONS.FIRE = opt[9]
+    if opt[10] ~= nil and opt[10] ~= "" then -- absente des options.sav des anciennes versions
+        OPTIONS.SHOWCARAC = opt[10]
+    end
     OPTIONS.applyValues()
 end
 

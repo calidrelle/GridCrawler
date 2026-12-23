@@ -29,9 +29,10 @@ factory.addLayerToMap = function(layer, map)
 end
 
 factory.getQuadFromId = function(id)
+    -- ids Tiled numérotés à partir de 1 (firstgid = 1), 28 tuiles par ligne
     local tileInWidth = 28
-    local qx = (id % tileInWidth) - 1
-    local qy = math.floor(id / tileInWidth)
+    local qx = (id - 1) % tileInWidth
+    local qy = math.floor((id - 1) / tileInWidth)
     return love.graphics.newQuad(qx * TILESIZE, qy * TILESIZE, TILESIZE, TILESIZE, Assets.getSheet():getDimensions())
 end
 
@@ -65,7 +66,8 @@ factory.createFromId = function(id)
     else
         -- print("Default DECO tile id : " .. id .. "(" .. qx * 16 .. "," .. qy * 16 .. ")")
         -- return factory.create(DECO, quad)
-        error("Tile id inconnu : " .. id .. "(" .. quad.qx * 16 .. "," .. quad.qy * 16 .. ")")
+        local qx, qy = quad:getViewport()
+        error("Tile id inconnu : " .. id .. " (" .. qx .. "," .. qy .. ")")
     end
 end
 

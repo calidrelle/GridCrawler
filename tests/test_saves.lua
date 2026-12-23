@@ -97,6 +97,21 @@ T.test("clés : obtenir une clé affiche sa notification (acte non sauvegardé)"
     T.eq(Bravoure.Clef3.status, ACTE_WIN)
 end)
 
+T.test("bug : la touche de la fiche perso est sauvegardée dans options.sav", function()
+    OPTIONS.SHOWCARAC = "c"
+    OPTIONS.save()
+    OPTIONS.SHOWCARAC = "tab"
+    OPTIONS.load()
+    T.eq(OPTIONS.SHOWCARAC, "c")
+end)
+
+T.test("options.sav d'une ancienne version (sans la touche de la fiche perso) : touche par défaut", function()
+    love.filesystem.write("options.sav", "50\n0\n3\nz\ns\nq\nd\nspace\nrctrl\n")
+    OPTIONS.load()
+    T.eq(OPTIONS.SHOWCARAC, "tab")
+    T.eq(OPTIONS.FIRE, "rctrl")
+end)
+
 T.test("options.sav : volume, plein écran, échelle et touches relus", function()
     OPTIONS.volume = 30
     OPTIONS.fullscreen = false

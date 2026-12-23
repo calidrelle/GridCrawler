@@ -66,8 +66,31 @@ function Fixture.releaseAll()
     Fixture.press()
 end
 
+-- Espion : remplace tbl[key] par une fonction qui note ses arguments dans
+-- spy.calls puis appelle l'originale. Restauré automatiquement au test suivant.
+-- Ex. local loads = Fixture.spy(love.graphics, "newImage") ... T.eq(#loads.calls, 0)
+local spies = {}
+function Fixture.spy(tbl, key)
+    local original = tbl[key]
+    local spy = { calls = {} }
+    table.insert(spies, { tbl = tbl, key = key, original = original })
+    tbl[key] = function(...)
+        table.insert(spy.calls, { ... })
+        return original(...)
+    end
+    return spy
+end
+
+local function restoreSpies()
+    for i = #spies, 1, -1 do
+        spies[i].tbl[spies[i].key] = spies[i].original
+        spies[i] = nil
+    end
+end
+
 -- Appelée avant chaque test
 function Fixture.reset()
+    restoreSpies()
     Fixture.releaseAll() -- le clavier réel n'influence jamais un test
     Fixture.seed(1)
     restore(DATA, dataBackup)

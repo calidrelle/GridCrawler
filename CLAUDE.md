@@ -67,7 +67,6 @@ Ces anomalies sont documentées en détail dans les specs (fonctionnelles et tec
 
 - **`Player.def` (défense)** est visible/achetable en boutique mais n'est jamais soustrait aux dégâts reçus (`ItemManager.doAttack`) — stat sans effet actuel. *(Le bug historique sur la difficulté "Normale" présent sur `master`, lui, a été corrigé sur `dev`.)*
 - **`item.hit` est du code mort** : tous les gameobjects définissent ce champ (souvent vide) par convention, mais il n'est **jamais appelé nulle part** dans le moteur — le combat passe directement par `ItemManager.doAttack` (appelé depuis `sword.lua`, `spell.lua`, `pics.lua`, l'IA des mobs). Ne pas chercher à brancher un comportement dessus en pensant qu'il est actif.
-- `screens/gamescreen.lua` : `if GameOver then` teste la table elle-même (toujours vraie) au lieu de `GameOver.status` — bug cosmétique hérité de `master`, toujours présent.
 
 ## Conventions de collaboration
 

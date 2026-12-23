@@ -56,7 +56,7 @@ local function createRooms()
         room.width = impair(love.math.random(ROOM_MIN_WIDTH, ROOM_MAX_WIDTH))
         room.height = impair(love.math.random(ROOM_MIN_WIDTH, ROOM_MAX_WIDTH))
         room.x = love.math.random(2, map.width - room.width - 1)
-        room.y = love.math.random(2, map.width - room.height - 1)
+        room.y = love.math.random(2, map.height - room.height - 1)
 
         -- On vérifie si la pièce en touche d'autre
         local goodRoom = true

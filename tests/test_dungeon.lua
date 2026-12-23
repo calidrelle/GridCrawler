@@ -133,6 +133,27 @@ T.test("tout est accessible : chemin du spawn à la sortie et à chaque monstre"
     end)
 end)
 
+T.test("bug : carte non carrée (80 x 40), tout reste dans les limites", function()
+    for seed = 1, 5 do
+        Player.level = 3
+        OPTIONS.DIFFICULTY = 2
+        ItemManager.reset()
+        Fixture.seed(seed)
+        local ok, map = pcall(require("engine.dungeonBuilder").build, 80, 40, seed)
+        T.ok(ok, "génération (graine " .. seed .. ") : " .. tostring(map))
+        for x = 1, 80 do
+            T.isNil(map[x][41], "case hors carte en " .. x .. ",41 (graine " .. seed .. ")")
+        end
+        T.between(map.spawn.y, 1, 40, "spawn")
+        T.between(map.grid.y, 1, 40, "sortie")
+        for _, item in ipairs(ItemManager.getItems()) do
+            if item.x ~= -1 then
+                T.between(math.floor(item.y / TILESIZE), 1, 40, item.name .. " (graine " .. seed .. ")")
+            end
+        end
+    end
+end)
+
 T.test("même graine, même donjon", function()
     local a = Fingerprint.map(Fixture.buildLevel(4, 2, 42))
     local b = Fingerprint.map(Fixture.buildLevel(4, 2, 42))
