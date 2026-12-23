@@ -10,6 +10,17 @@ local createQuad = function(x, y, w, h)
     return love.graphics.newQuad(x, y, w, h, sheet:getDimensions())
 end
 
+-- Volume des effets sonores (OPTIONS.sfxVolume : réglages général et effets) appliqué
+-- à tous les sons Assets.snd_*
+Assets.applySfxVolume = function()
+    local volume = OPTIONS.sfxVolume()
+    for name, sound in pairs(Assets) do
+        if type(name) == "string" and name:sub(1, 4) == "snd_" then
+            sound:setVolume(volume)
+        end
+    end
+end
+
 Assets.init = function()
     -- IMAGES
     Assets.titleScreen = love.graphics.newImage("images/EcranTitre.png")
@@ -161,6 +172,7 @@ Assets.init = function()
     Assets.snd_boss_death = love.audio.newSource("sons/boss_death.wav", "static")
     Assets.snd_spell = love.audio.newSource("sons/spell.wav", "static")
     Assets.snd_laser = love.audio.newSource("sons/laser.wav", "static")
+    Assets.applySfxVolume()
 
     print("Assets loaded")
 end

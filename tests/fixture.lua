@@ -95,6 +95,7 @@ function Fixture.reset()
     Fixture.seed(1)
     restore(DATA, dataBackup)
     restore(OPTIONS, optionsBackup)
+    OPTIONS.applyVolumes() -- volumes de la musique et des sons remis aux réglages par défaut
     SCALE = scaleBackup
     OPTIONS.DIFFICULTY = 2
     for _, f in ipairs(SAVE_FILES) do

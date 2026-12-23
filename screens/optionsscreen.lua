@@ -1,7 +1,9 @@
 local this = {}
 
 OPTIONS = {}
-OPTIONS.volume = 50
+OPTIONS.master = 100 -- volume général (0 à 100), multiplie la musique et les effets
+OPTIONS.volume = 50 -- volume de la musique (0 à 100)
+OPTIONS.sfx = 100 -- volume des effets sonores (0 à 100)
 OPTIONS.fullscreen = false
 OPTIONS.lighting = true -- éclairage d'ambiance en jeu (engine/lighting.lua)
 SCALE = 3
@@ -9,11 +11,28 @@ OPTIONS.DIFFICULTY = 0
 
 love.window.setMode(1280, 768)
 
--- Volume réellement appliqué à la musique (0 à 1) : courbe quadratique du réglage
--- (0 à 100), car l'oreille perçoit le volume de façon logarithmique. Avec des crans
+-- Volumes réellement appliqués (0 à 1) : chaque réglage (0 à 100) passe par une courbe
+-- quadratique, car l'oreille perçoit le volume de façon logarithmique. Avec des crans
 -- de 10 %, chaque cran s'entend à peu près pareil (50 % => -12 dB au lieu de -6 dB).
+-- Le volume général multiplie celui de la musique et celui des effets.
+local function volumeCurve(setting)
+    return (setting / 100) ^ 2
+end
+
 OPTIONS.musicVolume = function()
-    return (OPTIONS.volume / 100) ^ 2
+    return volumeCurve(OPTIONS.master) * volumeCurve(OPTIONS.volume)
+end
+
+OPTIONS.sfxVolume = function()
+    return volumeCurve(OPTIONS.master) * volumeCurve(OPTIONS.sfx)
+end
+
+-- Applique les volumes à la musique en cours et à tous les effets sonores
+OPTIONS.applyVolumes = function()
+    if MUSICPLAYER then
+        MUSICPLAYER:setVolume(OPTIONS.musicVolume())
+    end
+    Assets.applySfxVolume()
 end
 
 OPTIONS.applyValues = function()
@@ -47,6 +66,8 @@ OPTIONS.save = function()
     add(OPTIONS.FIRE)
     add(OPTIONS.SHOWCARAC)
     add(boolToStr(OPTIONS.lighting))
+    add(OPTIONS.sfx)
+    add(OPTIONS.master)
 
     love.filesystem.write("options.sav", strOptions)
     GUI.addInfoBull("Options sauvegardées", 3, HEIGHT - 200, true)
@@ -79,13 +100,21 @@ OPTIONS.load = function()
     else
         OPTIONS.lighting = true
     end
+    -- volumes des effets et général : absents des anciens options.sav (à fond)
+    OPTIONS.sfx = (opt[12] ~= nil and opt[12] ~= "") and (opt[12] + 0) or 100
+    OPTIONS.master = (opt[13] ~= nil and opt[13] ~= "") and (opt[13] + 0) or 100
+    OPTIONS.applyVolumes()
     OPTIONS.applyValues()
 end
 
 ---------------------------------------------------------
 local btnBack
+local btnMasterInc
+local btnMasterDec
 local btnVolInc
 local btnVolDec
+local btnSfxInc
+local btnSfxDec
 local btnFullscreen
 local btnLighting
 local btnScale3
@@ -94,22 +123,32 @@ local btnKeyOptions
 
 local xpos
 local ypos
+local yVolumes -- ordonnées des boutons Général, Musique, Effets (barre de niveau 30 px au-dessus)
 
 this.load = function()
     GUI.reset()
     xpos = (WIDTH - 140 * SCALE) / 2
-    ypos = HEIGHT / 3
-    btnVolDec = GUI.addButton("Musique -", xpos, ypos)
-    btnVolInc = GUI.addButton("Musique +", xpos + 80 * SCALE, ypos)
+    local btnH = Assets.button:getHeight() * SCALE
+    ypos = HEIGHT / 3 - 40
+    -- volumes : le général, puis en dessous la musique et les effets
+    yVolumes = { ypos, ypos + btnH + 45, ypos + 2 * (btnH + 45) }
+    btnMasterDec = GUI.addButton("Général -", xpos, yVolumes[1])
+    btnMasterInc = GUI.addButton("Général +", xpos + 80 * SCALE, yVolumes[1])
+    btnVolDec = GUI.addButton("Musique -", xpos, yVolumes[2])
+    btnVolInc = GUI.addButton("Musique +", xpos + 80 * SCALE, yVolumes[2])
+    btnSfxDec = GUI.addButton("Effets -", xpos, yVolumes[3])
+    btnSfxInc = GUI.addButton("Effets +", xpos + 80 * SCALE, yVolumes[3])
 
-    btnFullscreen = GUI.addButton("Plein écran", xpos, ypos + 80)
-    btnLighting = GUI.addButton(OPTIONS.lighting and "Lumière oui" or "Lumière non", xpos + 80 * SCALE, ypos + 80)
+    local y = yVolumes[3] + btnH + 35
+    btnFullscreen = GUI.addButton("Plein écran", xpos, y)
+    btnLighting = GUI.addButton(OPTIONS.lighting and "Lumière oui" or "Lumière non", xpos + 80 * SCALE, y)
     btnLighting.hints = "Éclairage d'ambiance en jeu (torches, halos)"
 
-    btnScale3 = GUI.addButton("Echelle 3", xpos, ypos + 160)
-    btnScale4 = GUI.addButton("Echelle 4", xpos + 80 * SCALE, ypos + 160)
+    y = y + btnH + 35
+    btnScale3 = GUI.addButton("Echelle 3", xpos, y)
+    btnScale4 = GUI.addButton("Echelle 4", xpos + 80 * SCALE, y)
 
-    btnKeyOptions = GUI.addButton("Touches", xpos, ypos + 240)
+    btnKeyOptions = GUI.addButton("Touches", xpos, y + btnH + 35)
 
     btnBack = GUI.addButton("Retour", WIDTH * 3 / 4, HEIGHT * 4 / 5, 64 * SCALE)
 end
@@ -121,18 +160,32 @@ this.update = function(dt)
         return
     end
 
-    if btnVolDec.clicked then
-        if OPTIONS.volume > 0 then
-            OPTIONS.volume = OPTIONS.volume - 10
-            MUSICPLAYER:setVolume(OPTIONS.musicVolume())
+    -- volumes par crans de 10 ; un son d'exemple fait entendre le niveau des effets
+    local function stepVolume(key, delta, sample)
+        OPTIONS[key] = math.max(0, math.min(100, OPTIONS[key] + delta))
+        OPTIONS.applyVolumes()
+        if sample then
+            Assets.snd_loot:stop()
+            Assets.snd_loot:play()
         end
     end
-
+    if btnMasterDec.clicked then
+        stepVolume("master", -10, true)
+    end
+    if btnMasterInc.clicked then
+        stepVolume("master", 10, true)
+    end
+    if btnVolDec.clicked then
+        stepVolume("volume", -10)
+    end
     if btnVolInc.clicked then
-        if OPTIONS.volume < 100 then
-            OPTIONS.volume = OPTIONS.volume + 10
-            MUSICPLAYER:setVolume(OPTIONS.musicVolume())
-        end
+        stepVolume("volume", 10)
+    end
+    if btnSfxDec.clicked then
+        stepVolume("sfx", -10, true)
+    end
+    if btnSfxInc.clicked then
+        stepVolume("sfx", 10, true)
     end
 
     if btnFullscreen.clicked then
@@ -162,7 +215,9 @@ end
 
 this.draw = function()
     Background.draw()
-    GUI.drawProgressBar(xpos, ypos - 30, SCALE * 140, 20, OPTIONS.volume, 100, 0.8, 0.1, 0.1)
+    for i, key in ipairs({ "master", "volume", "sfx" }) do
+        GUI.drawProgressBar(xpos, yVolumes[i] - 30, SCALE * 140, 20, OPTIONS[key], 100, 0.8, 0.1, 0.1)
+    end
 end
 
 this.keypressed = function(key)

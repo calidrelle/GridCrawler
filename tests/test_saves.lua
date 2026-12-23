@@ -128,6 +128,54 @@ T.test("volume de la musique : la courbe est appliquée en boutique et en fin de
     T.near(MUSICPLAYER:getVolume(), 0.25, "fin de partie")
 end)
 
+T.test("volume des effets : à fond par défaut, même courbe quadratique, appliqué à tous les sons", function()
+    T.eq(OPTIONS.sfx, 100, "défaut")
+    T.near(OPTIONS.sfxVolume(), 1)
+    OPTIONS.sfx = 50
+    T.near(OPTIONS.sfxVolume(), 0.25)
+    Assets.applySfxVolume()
+    for _, name in ipairs({ "snd_hurt", "snd_loot", "snd_btnClicked", "snd_boss_death" }) do
+        T.near(Assets[name]:getVolume(), 0.25, name)
+    end
+    T.near(MUSICPLAYER:getVolume(), OPTIONS.musicVolume(), "la musique garde son propre réglage")
+end)
+
+T.test("volume général : multiplie la musique et les effets, avec la même courbe", function()
+    T.eq(OPTIONS.master, 100, "défaut")
+    OPTIONS.master, OPTIONS.volume, OPTIONS.sfx = 50, 100, 100
+    T.near(OPTIONS.musicVolume(), 0.25)
+    T.near(OPTIONS.sfxVolume(), 0.25)
+    OPTIONS.volume, OPTIONS.sfx = 50, 30
+    T.near(OPTIONS.musicVolume(), 0.25 * 0.25)
+    T.near(OPTIONS.sfxVolume(), 0.25 * 0.09)
+    OPTIONS.applyVolumes()
+    T.near(MUSICPLAYER:getVolume(), 0.25 * 0.25, "musique en cours")
+    T.near(Assets.snd_hurt:getVolume(), 0.25 * 0.09, "effets")
+    OPTIONS.master = 0
+    T.eq(OPTIONS.musicVolume(), 0)
+    T.eq(OPTIONS.sfxVolume(), 0)
+end)
+
+T.test("options.sav : volumes général et des effets sauvegardés, appliqués au chargement", function()
+    OPTIONS.master, OPTIONS.sfx = 40, 30
+    OPTIONS.save()
+    OPTIONS.master, OPTIONS.sfx = 100, 100
+    Assets.applySfxVolume()
+    OPTIONS.load()
+    T.eq(OPTIONS.master, 40)
+    T.eq(OPTIONS.sfx, 30)
+    T.near(Assets.snd_hurt:getVolume(), 0.16 * 0.09)
+end)
+
+T.test("options.sav d'une ancienne version (sans volumes général ni effets) : à fond", function()
+    love.filesystem.write("options.sav", "50\n0\n3\nz\ns\nq\nd\nspace\nrctrl\ntab\n1\n")
+    OPTIONS.master, OPTIONS.sfx = 20, 20
+    OPTIONS.load()
+    T.eq(OPTIONS.master, 100)
+    T.eq(OPTIONS.sfx, 100)
+    T.eq(OPTIONS.volume, 50, "musique")
+end)
+
 T.test("options.sav : l'option d'éclairage est sauvegardée", function()
     T.eq(OPTIONS.lighting, true, "active par défaut")
     OPTIONS.lighting = false

@@ -61,7 +61,7 @@ Voir [specs/spec-techniques.md](specs/spec-techniques.md) pour le détail des pa
 
 ## Sauvegardes (3 fichiers distincts, à ne pas confondre)
 
-- `options.sav` : préférences (volume, plein écran, échelle, mapping clavier, éclairage). Toujours existé.
+- `options.sav` : préférences (volumes général / musique / effets, plein écran, échelle, mapping clavier, éclairage). Toujours existé.
 - `keys.sav` : **checkpoints permanents par difficulté**, posés en atteignant les niveaux 4, 7 et Boss. Ne s'efface jamais automatiquement.
 - `game.sav` : sauvegarde temporaire de progression de la partie en cours (écrite à chaque visite du magasin), effacée dès qu'on redescend dans le donjon ou qu'on démarre une nouvelle partie.
 - `bravoure.sav.txt` : état des 20 actes de bravoure débloqués.

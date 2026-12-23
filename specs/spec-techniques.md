@@ -58,7 +58,7 @@ Trois mécanismes distincts, tous construits sur le moteur de sérialisation de 
 
 | Fichier | Portée | Écrit par | Effacé par |
 |---|---|---|---|
-| `options.sav` | Préférences utilisateur (volume, plein écran, échelle, touches) | `screens/optionsscreen.lua` (`OPTIONS.save/load`) ; sur `dev`, 10e ligne ajoutée pour la touche de la fiche perso, 11e pour l'éclairage (absentes des anciens fichiers : valeur par défaut) | jamais automatiquement |
+| `options.sav` | Préférences utilisateur (volume, plein écran, échelle, touches) | `screens/optionsscreen.lua` (`OPTIONS.save/load`) ; sur `dev`, 10e ligne ajoutée pour la touche de la fiche perso, 11e pour l'éclairage, 12e et 13e pour les volumes des effets et général (absentes des anciens fichiers : valeur par défaut) | jamais automatiquement |
 | `keys.sav` | Checkpoints permanents par difficulté (niveau 4/7/Boss), avec snapshot de stats | `gameobjects/player.lua` (`Player.addKey`), déclenché depuis `screens/gamescreen.lua` à l'arrivée sur le niveau concerné | jamais automatiquement |
 | `game.sav` | Progression temporaire (niveau, or, stats, timers par niveau) | `engine/data.lua` (`DATA.SaveGame`), appelé à chaque achat ou sortie de boutique | `DATA.DeleteSave()`, appelé sur `NEWGAME` et `NEXTLEVEL` |
 | `bravoure.sav.txt` | État des actes de bravoure débloqués | `engine/Bravoure/bravoure.lua` (`Bravoure.save`), à chaque changement de statut d'un acte | jamais automatiquement |
@@ -87,7 +87,7 @@ Module indépendant, un fichier par acte de bravoure, tous chargés explicitemen
 
 | Fichier | Rôle |
 |---|---|
-| `assets.lua` | Chargement centralisé des images/sons. `TILESIZE = 16`. `Assets.draw` reste le point de passage unique pour dessiner un sprite. |
+| `assets.lua` | Chargement centralisé des images/sons. `TILESIZE = 16`. `Assets.draw` reste le point de passage unique pour dessiner un sprite. `Assets.applySfxVolume` applique `OPTIONS.sfxVolume()` à tous les sons `Assets.snd_*` (la musique, elle, suit `OPTIONS.musicVolume()` ; les deux passent par `OPTIONS.applyVolumes` dans `screens/optionsscreen.lua`). |
 | `animation.lua` | Animation par bande de frames — inchangé. |
 | `dungeonBuilder.lua` | Génération procédurale des niveaux 1-9 (salles + corridors), **plus** `buildFromTiled` (§2.6) pour le boss et la boutique, **plus** `createBoss()` (placement du boss et des pages dans sa salle), **plus** `deployPieces()` (répartition de l'or total du niveau sur les objets lootables, dans une fourchette globale). Génération des pics revue (contrainte de motif de murs environnants + distance minimale entre pics). `createTorches()` pose 1 ou 2 torches murales par salle (essais bornés), juste après le creusement : les tirages suivants en dépendent. |
 | `pathfinder.lua` | A* — inchangé (heuristique de Manhattan, diagonales supportées). |
