@@ -3,6 +3,12 @@
 -- [Easing functions](https://easings.net/)
 love.graphics.setDefaultFilter("nearest") -- pas d'aliasing
 
+-- Session de test : voir testsession.lua et tests/runner.lua
+local TestSession = require("testsession")
+if TestSession.TEST then
+    love.errorhandler = TestSession.errorhandler
+end
+
 -------------------[[ GLOBAL FUNCTIONS ]]
 local inDevMod = nil
 function DevMode()
@@ -64,6 +70,9 @@ GameOver.timer = 0
 Player = nil
 
 function love.load()
+    if TestSession.TEST then
+        love.audio.setVolume(0) -- son coupé en session de test
+    end
     OPTIONS.applyValues()
     love.window.setTitle("Grid Crawler (vxx.xx.xx by Wile)")
 
@@ -94,6 +103,13 @@ function love.load()
     MUSICPLAYER:setVolume(OPTIONS.volume / 100)
 
     ScreenManager.setScreen("SPLASH")
+
+    if TestSession.TEST then
+        -- Session de test : les tests tournent ici, puis on quitte (code 0 si tout passe)
+        TestSession.prepareWindow()
+        local ok = require("tests.runner").run()
+        love.event.quit(ok and 0 or 1)
+    end
 end
 
 ScreenManager = {}

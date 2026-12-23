@@ -25,8 +25,11 @@ TODO
 ( ) Perf : chaque objet crée ~20 fonctions à sa création, lourd pour les centaines de sorts du boss (saccades possibles du ramasse-miettes)
 ( ) Sauvegardes : game.sav dépend de la position des lignes (casse si LEVELMAX change, timers relus comme du texte) ; keys.sav et bravoure.sav.txt font planter le jeu au lancement s'ils sont corrompus (assert sur love.filesystem.load)
 ( ) Butin caché rangé en (-1, -1) dans la liste des objets : le stocker à part dans le lootTable du porteur, hors de la liste parcourue
+( ) Tests niveau 3 : scénarios complets pilotés par un harnais UDP persistant (touches réelles, enchaînement des écrans), si les tests actuels ne suffisent plus
+( ) build.cmd copie aussi tests/ dans le .love (xcopy *.lua /s) : l'exclure du paquet
 --------------------------------------------------------------------------------
 DONE
+(/) 23/12/2026 02:19 Tests automatisés : lanceur dans LÖVE (scripts/run_tests.py, session de test séparée), tests unitaires, tests de fumée des écrans, simulations et références de génération (tests/snapshots/)
 (/) 23/12/2026 01:52 screens/bravourescreen.lua:1 : retirer le commentaire TODO obsolète (l'écran est déjà dans les require de main.lua)
 (/) 23/12/2026 01:51 Déplacer la TODOLIST du README dans todo.txt
 (/) 23/12/2026 01:48 CLAUDE.md et specs : retirer le bug kill100zombies, déjà corrigé

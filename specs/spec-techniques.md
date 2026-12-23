@@ -143,7 +143,7 @@ Convention de champs-fonctions systématiques (`item.hit`, `item.walkOver`, `ite
 4. **Code mort / debug non nettoyé, hérité de `master`** :
    - `screens/gamescreen.lua` : condition `if GameOver then` teste la table elle-même (toujours vraie) au lieu de `GameOver.status`.
 5. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
-6. **Aucun test automatisé** dans le projet.
+6. **Tests automatisés encore partiels** : tests unitaires, tests de fumée des écrans, simulations et références de génération sont en place (voir CLAUDE.md, « Tests automatisés ») ; pas encore de scénarios complets pilotés au clavier (harnais UDP).
 
 ## 5. Recommandations pour les évolutions futures
 
