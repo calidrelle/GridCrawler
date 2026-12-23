@@ -19,6 +19,11 @@ DATA.RATIO_EASY = 0.5
 DATA.RATIO_NORMAL = 0.75
 DATA.RATIO_HARD = 1
 
+-- DEFENSE du joueur : chaque point au-delà de la DEF de départ réduit les coups reçus
+-- dégâts / (1 + DEF_COEF x (def - DEF_BASE)) : +1 DEF => -9%, +3 => -23%, +5 => -33%
+DATA.DEF_BASE = 2
+DATA.DEF_COEF = 0.1
+
 --[[            1 2 3 4 5 6 7 8 9
     slim1       x x x . . . . . .
     slim2       . . . x x x . . .

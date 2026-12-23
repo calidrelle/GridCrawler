@@ -65,7 +65,6 @@ Détail complet dans [specs/spec-fonctionnelles.md](specs/spec-fonctionnelles.md
 
 Ces anomalies sont documentées en détail dans les specs (fonctionnelles et techniques) — à garder en tête avant de toucher au code concerné :
 
-- **`Player.def` (défense)** est visible/achetable en boutique mais n'est jamais soustrait aux dégâts reçus (`ItemManager.doAttack`) — stat sans effet actuel. *(Le bug historique sur la difficulté "Normale" présent sur `master`, lui, a été corrigé sur `dev`.)*
 - **`item.hit` est du code mort** : tous les gameobjects définissent ce champ (souvent vide) par convention, mais il n'est **jamais appelé nulle part** dans le moteur — le combat passe directement par `ItemManager.doAttack` (appelé depuis `sword.lua`, `spell.lua`, `pics.lua`, l'IA des mobs). Ne pas chercher à brancher un comportement dessus en pensant qu'il est actif.
 
 ## Conventions de collaboration

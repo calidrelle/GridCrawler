@@ -6,6 +6,7 @@ AurasManager.newAuraSaignement = function(target, duration)
     -- Saignement est un dot qui fait 0.8 de dégâts toutes les secondes pendant la durée
     aura.timer = 1
     aura.atk = 1.5
+    aura.ignoreDef = true -- dégâts sur la durée : la DEF ne réduit que les coups
     aura.aurasToDeal = {} -- pas d'aura rajouté par cette aura, faut pas exagérer ^^
 
     aura.start = function()

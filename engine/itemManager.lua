@@ -416,6 +416,11 @@ ItemManager.doAttack = function(fighter, target)
         elseif OPTIONS.DIFFICULTY == 3 then
             damage = damage * DATA.RATIO_HARD
         end
+        -- La DEF achetée réduit les coups reçus (pas les dégâts sur la durée des auras)
+        if not fighter.ignoreDef then
+            local bonusDef = math.max(0, Player.def - DATA.DEF_BASE)
+            damage = damage / (1 + DATA.DEF_COEF * bonusDef)
+        end
     end
 
     -- print(fighter.name .. " hit " .. target.name .. " for " .. damage .. " damages")

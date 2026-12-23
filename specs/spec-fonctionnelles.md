@@ -37,7 +37,7 @@ GridCrawler est un dungeon crawler 2D vue du dessus. Le joueur explore une succe
 ### Statistiques
 - **PV (points de vie)** / **PV max**
 - **ATK** (attaque)
-- **DEF** (défense) — *affichée et achetable en boutique, mais actuellement sans effet sur les dégâts reçus (voir anomalies connues, §14)*
+- **DEF** (défense) — 2 au départ ; chaque point acheté en boutique au-delà réduit les coups reçus (voir §7)
 - **Stamina** — ressource consommée pour sauter et tirer (attaquer), se régénère avec le temps
 - **Or (po)** — monnaie collectée, dépensée en boutique
 - **Vitesse de déplacement**
@@ -84,7 +84,7 @@ Le dernier niveau est une salle unique, conçue à la main, contenant le boss et
 
 - Le joueur inflige des dégâts en touchant un monstre avec son épée-projectile ; les monstres infligent des dégâts au contact ; les objets destructibles (tonneaux/coffres) et les pièges à pics suivent le même système de dégâts centralisé.
 - Chaque coup affiche un **texte de dégâts flottant**, et déclenche un **tremblement de caméra** si c'est le joueur qui encaisse le coup.
-- Le calcul de dégâts dépend de l'ATK de l'attaquant, et pour les dégâts subis par le joueur, de la difficulté choisie (réduction en Facile et Normal, dégâts pleins en Difficile).
+- Le calcul de dégâts dépend de l'ATK de l'attaquant, et pour les dégâts subis par le joueur, de la difficulté choisie (réduction en Facile et Normal, dégâts pleins en Difficile), puis de sa DEF : les coups reçus (monstres, boss, sorts, pics) sont divisés par `1 + 0,1 × (DEF − 2)`, soit −9 % avec 1 point acheté, −23 % avec 3, −33 % avec 5. La DEF de départ (2) est neutre ; le saignement l'ignore. Réglages : `DATA.DEF_BASE` et `DATA.DEF_COEF` (`engine/data.lua`).
 - À la mort d'un monstre ou d'un objet destructible, du **loot** peut apparaître (or, objet, éventuellement une page). L'or total disponible sur un niveau est réparti à l'avance sur les objets lootables, dans une fourchette globale par niveau (indépendante du nombre d'objets).
 
 ## 8. Effets de statut (auras)
@@ -93,7 +93,7 @@ Système générique de buffs/debuffs à durée limitée, réappliquer une aura 
 
 - **Poison** (zombie) : ralentit fortement la régénération de la stamina du joueur pendant la durée de l'effet.
 - **Morsure** (vampire) : ralentit fortement la régénération des PV du joueur pendant la durée de l'effet (icône violette).
-- **Saignement** (squelette) : le seul effet à infliger des dégâts directs, au fil du temps (environ 1,5 dégât par seconde).
+- **Saignement** (squelette) : le seul effet à infliger des dégâts directs, au fil du temps (environ 1,5 dégât par seconde, avant le ratio de difficulté), que la DEF ne réduit pas.
 - Chaque effet actif affiche une icône dédiée dans le HUD (sous la mini-carte), et la barre de vie du joueur change de couleur selon l'effet en cours (jaune-vert pour poison, violet pour morsure).
 
 ## 9. Inventaire, loot et objets
@@ -148,8 +148,7 @@ Trois niveaux sélectionnables au menu : **Facile, Normal, Difficile**. Affecte 
 
 Ces points sont documentés ici pour information — à corriger ou assumer consciemment lors des prochaines évolutions :
 
-1. **Statistique Défense (DEF) inactive** : achetable en boutique et affichée sur la fiche du joueur, mais n'intervient toujours pas dans le calcul des dégâts reçus.
-2. Point du TODO d'origine toujours non implémenté : shader de lumière dynamique (idée bonus jamais réalisée).
+1. Point du TODO d'origine toujours non implémenté : shader de lumière dynamique (idée bonus jamais réalisée).
 
 ## 15. Historique de la difficulté "Normale" (résolu)
 

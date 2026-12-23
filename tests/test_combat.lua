@@ -78,3 +78,52 @@ T.test("être touché fait perdre les actes Savonnette et Legolas", function()
     T.eq(Bravoure.Savonnette.status, ACTE_LOST)
     T.eq(Bravoure.Legolas.status, ACTE_LOST)
 end)
+
+-- DEF : chaque point acheté au-delà de la DEF de départ réduit les coups reçus
+local function hitWithDef(fighter, def)
+    OPTIONS.DIFFICULTY = 2
+    Player.def = def
+    Player.pv = 100
+    T.ok(ItemManager.doAttack(fighter, Player))
+    return 100 - Player.pv
+end
+
+T.test("la DEF de départ du joueur ne réduit pas les dégâts", function()
+    T.eq(Player.def, DATA.DEF_BASE)
+    local slim = ItemManager.newSlim(0, 0, 1)
+    T.near(hitWithDef(slim, DATA.DEF_BASE), slim.atk * DATA.RATIO_NORMAL)
+end)
+
+T.test("chaque point de DEF acheté réduit les coups des monstres", function()
+    local slim = ItemManager.newSlim(0, 0, 1)
+    local full = slim.atk * DATA.RATIO_NORMAL
+    T.near(hitWithDef(slim, DATA.DEF_BASE + 1), full / (1 + DATA.DEF_COEF))
+    T.near(hitWithDef(slim, DATA.DEF_BASE + 5), full / (1 + 5 * DATA.DEF_COEF))
+    T.ok(hitWithDef(slim, DATA.DEF_BASE + 5) < hitWithDef(slim, DATA.DEF_BASE + 1), "plus de DEF, moins de dégâts")
+    T.ok(hitWithDef(slim, DATA.DEF_BASE + 50) > 0, "un coup fait toujours des dégâts")
+end)
+
+T.test("la DEF réduit aussi les pics et les sorts du boss", function()
+    local def = DATA.DEF_BASE + 4
+    local pics = ItemManager.newPics(0, 0)
+    T.near(hitWithDef(pics, def), pics.atk * DATA.RATIO_NORMAL / (1 + 4 * DATA.DEF_COEF))
+    local spell = ItemManager.newSpell(0, 0)
+    T.near(hitWithDef(spell, def), spell.atk * DATA.RATIO_NORMAL / (1 + 4 * DATA.DEF_COEF))
+end)
+
+T.test("le saignement ignore la DEF", function()
+    local aura = AurasManager.newAuraSaignement(Player, 5)
+    T.near(hitWithDef(aura, DATA.DEF_BASE + 5), aura.atk * DATA.RATIO_NORMAL)
+end)
+
+T.test("une DEF sous celle de départ n'augmente pas les dégâts", function()
+    local slim = ItemManager.newSlim(0, 0, 1)
+    T.near(hitWithDef(slim, 0), slim.atk * DATA.RATIO_NORMAL)
+end)
+
+T.test("la DEF du joueur ne change rien aux dégâts qu'il inflige", function()
+    Player.def = DATA.DEF_BASE + 5
+    local slim = ItemManager.newSlim(0, 0, 1)
+    T.ok(ItemManager.doAttack(sword(), slim))
+    T.eq(slim.pv, DATA.slim.pv - Player.atk)
+end)
