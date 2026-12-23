@@ -5,9 +5,6 @@ ItemManager.newDownstairs = function(tileX, tileY)
     item.name = "downstaires"
     item.solid = false -- item collide with player/mob ?
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

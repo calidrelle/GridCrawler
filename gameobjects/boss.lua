@@ -47,9 +47,6 @@ ItemManager.newBoss = function(tileX, tileY)
     end
     item.addPopTimer = item.addPopDelay
 
-    item.hit = function(other)
-    end
-
     item.addPo = function()
     end
 

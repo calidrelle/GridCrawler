@@ -9,9 +9,6 @@ ItemManager.newSmoke = function(tileX, tileY)
     item.animRun = require("engine.animation").createNew(Assets.smoke, 4, 0.25, false)
     item.currentAnim = item.animRun
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

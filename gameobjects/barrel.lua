@@ -10,10 +10,6 @@ ItemManager.newBarrel = function(x, y)
         table.insert(item.lootTable, ItemManager.newGold(-1, -1, ItemManager.getRandomPoNumber(DATA.barrel)))
     end
 
-    item.hit = function(other)
-        ItemManager.doAttack(other, item)
-    end
-
     item.walkOver = function(other)
     end
 

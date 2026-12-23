@@ -7,9 +7,6 @@ ItemManager.newTorch = function(tileX, tileY)
     item.animIdle = require("engine.animation").createNew(Assets.torch, 6, 0.1, true)
     item.currentAnim = item.animIdle
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

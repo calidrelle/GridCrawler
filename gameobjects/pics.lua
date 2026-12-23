@@ -9,9 +9,6 @@ ItemManager.newPics = function(tileX, tileY)
     item.currentAnim = nil
     item.timer = 0
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
         item.currentAnim = item.animRun
         if item.timer == 0 then

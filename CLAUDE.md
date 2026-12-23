@@ -61,12 +61,6 @@ Voir [specs/spec-techniques.md](specs/spec-techniques.md) pour le détail des pa
 
 Détail complet dans [specs/spec-fonctionnelles.md](specs/spec-fonctionnelles.md) §8-9.
 
-## Points d'attention connus
-
-Ces anomalies sont documentées en détail dans les specs (fonctionnelles et techniques) — à garder en tête avant de toucher au code concerné :
-
-- **`item.hit` est du code mort** : tous les gameobjects définissent ce champ (souvent vide) par convention, mais il n'est **jamais appelé nulle part** dans le moteur — le combat passe directement par `ItemManager.doAttack` (appelé depuis `sword.lua`, `spell.lua`, `pics.lua`, l'IA des mobs). Ne pas chercher à brancher un comportement dessus en pensant qu'il est actif.
-
 ## Conventions de collaboration
 
 - Les tâches à faire (et faites) sont suivies dans [todo.txt](todo.txt) : c'est là qu'on note les idées et les bugs connus, pas dans le README (qui renvoie vers ce fichier). Ne pas supprimer `README.md` pour autant : `DevMode()` dépend de sa présence.

@@ -33,7 +33,7 @@ Toujours pas de POO à métatables : le pattern **factory + fermetures** décrit
 - `ItemManager.create` accepte désormais un paramètre optionnel `onTop` : insère l'objet en tête de la liste interne au lieu de la fin, pour forcer son affichage par-dessus les autres (utilisé par `gameobjects/page.lua` pour que les pages restent visibles sous du loot empilé).
 - `item.initStats`/`item.initMobStats` appliquent un **coefficient de niveau** aux PV et à l'ATK de base d'un monstre : `coef = item.level * 0.5 + 0.5` (niveau 1 → ×1.0, niveau 2 → ×1.5, niveau 3 → ×2.0). C'est ce qui alimente le système de monstres à 3 niveaux de puissance.
 - `item.onDie` et `item.aggroSound` sont désormais des **méthodes virtuelles par défaut** (no-op) fournies par `ItemManager.create`, surchargées par les mobs qui en ont besoin (incrément d'un compteur `Bravoure`, son d'alerte spécifique) — auparavant définies au cas par cas seulement.
-- **`item.hit` est du code mort** : ce champ est défini par convention sur pratiquement tous les gameobjects (souvent vide, parfois appelant `ItemManager.doAttack`), mais **il n'est jamais invoqué nulle part dans le moteur** (vérifié par recherche exhaustive des sites d'appel). Le combat réel passe systématiquement par un appel direct à `ItemManager.doAttack(...)` depuis l'objet attaquant lui-même (`gameobjects/sword.lua:50`, `gameobjects/spell.lua`, `gameobjects/pics.lua`, l'IA des mobs dans `itemManager.lua:248`) — jamais via `target.hit(attacker)`. Ne pas supposer que surcharger `item.hit` a un quelconque effet ; `item.walkOver`, en revanche, **est** bien appelé activement (`itemManager.lua:304`, `player.lua:344`, `gamescreen.lua`).
+- **Pas de méthode `hit`** : le combat passe toujours par un appel direct à `ItemManager.doAttack(attaquant, cible)` depuis l'objet attaquant (`gameobjects/sword.lua`, `gameobjects/spell.lua`, `gameobjects/pics.lua`, l'IA des mobs dans `engine/itemManager.lua`). Un ancien champ `item.hit`, défini sur presque tous les gameobjects mais jamais appelé, a été supprimé. `item.walkOver`, lui, est bien appelé par le moteur.
 - Nouvel état `MOBSTATES.MANAGED` : les mobs dans cet état sont ignorés par la FSM générique `item.updateState` — utilisé par le boss, qui a sa propre machine à états dédiée (§2.5).
 - Le template [`gameobjects/_newObject.lua`](../gameobjects/_newObject.lua) reste le point de départ pour créer un nouvel objet, avec le même rappel en commentaire d'ajouter le `require` dans `engine/itemManager.lua`.
 - Même pattern pour les auras via [`gameobjects/_newAura.lua`](../gameobjects/_newAura.lua) → `AurasManager.create()`. Le constructeur accepte désormais une **icône** en 3e paramètre, affichée dans le HUD. `AurasManager.addAura` rafraîchit la durée d'une aura déjà active sur la cible plutôt que d'en empiler une seconde instance.
@@ -127,7 +127,7 @@ Les conventions générales restent celles décrites pour `master` — indentati
 
 ### 3.3 Interfaces informelles (duck typing)
 
-Convention de champs-fonctions systématiques (`item.hit`, `item.walkOver`, `item.update`) — mais voir §2.4 : `item.hit` n'est en réalité **jamais dispatché par le moteur**, contrairement à `item.walkOver` et `item.update` qui le sont activement. Pas de vérification d'interface à la création.
+Convention de champs-fonctions systématiques (`item.walkOver`, `item.update`, `item.addPo`), tous appelés par le moteur. Pas de vérification d'interface à la création.
 
 ### 3.4 Extensions des tables natives Lua
 
@@ -137,14 +137,12 @@ Convention de champs-fonctions systématiques (`item.hit`, `item.walkOver`, `ite
 
 À garder en tête avant de modifier le code concerné :
 
-1. **`item.hit` est du code mort générique** (§2.4/§3.3) : présent sur la quasi-totalité des gameobjects (y compris les nouveaux : boss, squelette, vampire, grid, spell) mais jamais appelé. À nettoyer ou à documenter clairement comme vestige si un nouveau contributeur cherche à l'utiliser.
-2. **`Assets.boss_fire_anim`** : les quads `animFire` et `animPrepareFire` du boss pointent vers les mêmes coordonnées de spritesheet (`engine/assets.lua`) — probablement un sprite de préparation d'attaque jamais dessiné distinctement, à vérifier visuellement si l'identification des phases du boss doit être améliorée.
-3. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
-4. **Tests automatisés encore partiels** : tests unitaires, tests de fumée des écrans, simulations et références de génération sont en place (voir CLAUDE.md, « Tests automatisés ») ; pas encore de scénarios complets pilotés au clavier (harnais UDP).
+1. **`Assets.boss_fire_anim`** : les quads `animFire` et `animPrepareFire` du boss pointent vers les mêmes coordonnées de spritesheet (`engine/assets.lua`) — probablement un sprite de préparation d'attaque jamais dessiné distinctement, à vérifier visuellement si l'identification des phases du boss doit être améliorée.
+2. **Pipeline Tiled partiel** : `buildFromTiled` n'est utilisé que pour le boss et la boutique ; `maps/outside.tmx` reste un artefact de conception non chargé (rendu via PNG statique) — incohérence à clarifier si de nouveaux niveaux à contenu fixe sont ajoutés.
+3. **Tests automatisés encore partiels** : tests unitaires, tests de fumée des écrans, simulations et références de génération sont en place (voir CLAUDE.md, « Tests automatisés ») ; pas encore de scénarios complets pilotés au clavier (harnais UDP).
 
 ## 5. Recommandations pour les évolutions futures
 
-- **Corriger ou documenter explicitement `item.hit` comme mort** avant d'ajouter un nouveau gameobject qui compterait dessus par erreur — le risque de confusion est réel puisque la convention laisse penser qu'il fait partie du contrat actif (comme `walkOver`, qui lui l'est).
 - **Continuer à suivre le pattern factory + fermeture** pour tout nouvel objet/aura, et le pattern FSM dédiée (comme pour le boss) pour toute nouvelle entité au comportement trop spécifique pour la FSM générique des mobs — ce sont les deux patterns qui ont bien scalé jusqu'ici sur des ajouts de contenu conséquents (boss, 2 mobs, 2 auras, système de sorts).
 - **Généraliser `buildFromTiled`** à `outside.tmx` si de nouveaux contenus fixes sont prévus pour cet écran, plutôt que de maintenir deux pipelines de contenu (image statique vs Tiled dynamique) en parallèle sans raison forte.
 - **S'appuyer sur `table.save`/`table.load` (`wile.lua`)** pour toute nouvelle donnée à persister plutôt que de réinventer un format texte ligne-par-ligne comme le fait encore `game.sav`/`options.sav` — le moteur générique existe déjà et est plus robuste à l'ajout de nouveaux champs.

@@ -42,9 +42,6 @@ ItemManager.newSpell = function(tileX, tileY, angle)
         item.life = 0.3
     end
 
-    item.hit = function(other)
-    end
-
     item.addPo = function()
     end
 

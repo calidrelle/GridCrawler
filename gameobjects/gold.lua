@@ -4,9 +4,6 @@ ItemManager.newGold = function(tileX, tileY, amount)
     item.amount = amount
     item.solid = false
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
         if other == Player then
             Inventory.addItem(item, item.amount)

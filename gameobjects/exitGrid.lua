@@ -12,9 +12,6 @@ ItemManager.newExitGrid = function(tileX, tileY)
     item.name = "exit"
     item.solid = false
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
         if other == Player then
             if Player.gridOpened then

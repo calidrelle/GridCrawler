@@ -29,9 +29,6 @@ ItemManager.newSword = function(tileX, tileY, dx, dy)
 
     item.rotation = math.atan2(item.dy, item.dx) + math.pi / 4
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

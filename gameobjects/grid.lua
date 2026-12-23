@@ -18,9 +18,6 @@ ItemManager.newGrid = function(tileX, tileY)
         item.gridToLevel = "du BOSS"
     end
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
         if Player.hasKey(item.gridNumber) then
             GUI.addInfoBull("Cette grille mène à l'étage " .. item.gridToLevel .. ".\nValider pour y descendre.", 3)

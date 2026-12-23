@@ -7,9 +7,6 @@ ItemManager.newVendor = function(tileX, tileY)
     item.animIdle = require("engine.animation").createNew(Assets.vendor_idle_anim, 4, 0.25, true)
     item.currentAnim = item.animIdle
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

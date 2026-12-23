@@ -5,9 +5,6 @@ ItemManager.newBigTable = function(tileX, tileY)
     item.name = "bigtable"
     item.solid = true -- item collide with player/mob ?
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

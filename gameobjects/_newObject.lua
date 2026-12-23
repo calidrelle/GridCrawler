@@ -10,9 +10,6 @@ ItemManager.newXXX = function(tileX, tileY)
     item.initStats(0, 0, 0, 0, 0, 0) -- pv, atk, atkRange, detectRange, speed, atkSpeed
     item.auras = {}
 
-    item.hit = function(other)
-    end
-
     item.addPo = function()
         table.insert(item.lootTable, ItemManager.newGold(-1, -1, ItemManager.getRandomPoNumber(DATA.___)))
     end

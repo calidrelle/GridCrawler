@@ -12,9 +12,6 @@ ItemManager.newSquelette = function(tileX, tileY, level)
     item.animRun = require("engine.animation").createNew(Assets.squelette_run_anim, 4, 0.15, true)
     item.currentAnim = item.animRun
 
-    item.hit = function(other)
-    end
-
     item.addPo = function()
         table.insert(item.lootTable, ItemManager.newGold(-1, -1, ItemManager.getRandomPoNumber(DATA.squelette)))
     end

@@ -17,10 +17,6 @@ ItemManager.newVampire = function(tileX, tileY, level)
         table.insert(item.lootTable, ItemManager.newGold(-1, -1, ItemManager.getRandomPoNumber(DATA.vampire)))
     end
 
-    item.hit = function(other)
-        ItemManager.doAttack(other, item)
-    end
-
     item.walkOver = function(other)
     end
 

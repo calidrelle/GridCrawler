@@ -5,9 +5,6 @@ ItemManager.newBooks = function(tileX, tileY)
     item.name = "books"
     item.solid = true
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

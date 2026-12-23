@@ -12,9 +12,6 @@ ItemManager.newChest = function(tileX, tileY)
         table.insert(item.lootTable, ItemManager.newGold(-1, -1, ItemManager.getRandomPoNumber(DATA.chest)))
     end
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 

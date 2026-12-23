@@ -6,9 +6,6 @@ ItemManager.newPage = function(tileX, tileY, num)
     item.numPage = num
     item.solid = false -- item collide with player/mob ?
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
         if other == Player then
             Effects.createLootItemEffect(item)

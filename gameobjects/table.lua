@@ -5,9 +5,6 @@ ItemManager.newTable = function(tileX, tileY)
     item.name = "table"
     item.solid = true -- item collide with player/mob ?
 
-    item.hit = function(other)
-    end
-
     item.walkOver = function(other)
     end
 
